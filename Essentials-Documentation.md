@@ -17,7 +17,7 @@
 
 <dl>
 <dt><a href="#colors">colors</a> : <code>object</code></dt>
-<dd><p>Object containing basic color values</p>
+<dd><p>Object containing common color values</p>
 </dd>
 <dt><a href="#fonts">fonts</a> : <code>object</code></dt>
 <dd><p>Object containing basic fonts</p>
@@ -152,7 +152,7 @@ Draws a string with an outline
 <a name="colors"></a>
 
 ## colors : <code>object</code>
-Object containing basic color values
+Object containing common color values
 
 **Kind**: global constant  
 <a name="fonts"></a>
@@ -297,13 +297,7 @@ Equivalent to using [popMatrix](http://processingjs.org/reference/popMatrix_/) a
 **See**: push  
 **Example**  
 ```js
-push();
-stroke(255);
-rotate(90);
-rect(10, 10, 15, 15);
-pop();
-// This rectangle will not display the stroke or rotation
-rect(10, 10, 15, 15);
+push();stroke(255);rotate(90);rect(10, 10, 15, 15);pop();// This rectangle will not display the stroke or rotationrect(10, 10, 15, 15);
 ```
 <a name="printHTML"></a>
 
@@ -325,11 +319,5 @@ Equivalent to using [pushMatrix](http://processingjs.org/reference/pushMatrix_/)
 **See**: pop  
 **Example**  
 ```js
-push();
-stroke(255);
-rotate(90);
-rect(10, 10, 15, 15);
-pop();
-// This rectangle will not display the stroke or rotation
-rect(10, 10, 15, 15);
+push();stroke(255);rotate(90);rect(10, 10, 15, 15);pop();// This rectangle will not display the stroke or rotationrect(10, 10, 15, 15);
 ```
