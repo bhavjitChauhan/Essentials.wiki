@@ -1,15 +1,7 @@
 ## Modules
 
 <dl>
-<dt><a href="#module_centeredObjectText">centeredObjectText</a></dt>
-<dd></dd>
-<dt><a href="#module_highlightText">highlightText</a></dt>
-<dd></dd>
-<dt><a href="#module_lightOrDarkText">lightOrDarkText</a></dt>
-<dd></dd>
-<dt><a href="#module_multicoloredText">multicoloredText</a></dt>
-<dd></dd>
-<dt><a href="#module_outlineText">outlineText</a></dt>
+<dt><a href="#module_textEssentials">textEssentials</a></dt>
 <dd></dd>
 </dl>
 
@@ -69,15 +61,23 @@
 </dd>
 </dl>
 
-<a name="module_centeredObjectText"></a>
+<a name="module_textEssentials"></a>
 
-## centeredObjectText
-<a name="module_centeredObjectText..centeredObjectText"></a>
+## textEssentials
 
-### centeredObjectText~centeredObjectText(object, [margin]) ⇒ <code>string</code>
+* [textEssentials](#module_textEssentials)
+    * [~centeredObjectText(object, [margin])](#module_textEssentials..centeredObjectText) ⇒ <code>string</code>
+    * [~highlightText(string, [x], [y], [highlightColor])](#module_textEssentials..highlightText)
+    * [~lightOrDarkText(backgroundColor)](#module_textEssentials..lightOrDarkText) ⇒ <code>number</code>
+    * [~multicoloredText(string, [x], [y])](#module_textEssentials..multicoloredText)
+    * [~outlineText(string, [x], [y], [outlineColor])](#module_textEssentials..outlineText)
+
+<a name="module_textEssentials..centeredObjectText"></a>
+
+### textEssentials~centeredObjectText(object, [margin]) ⇒ <code>string</code>
 Returns string containing object values centered in a readable format
 
-**Kind**: inner method of [<code>centeredObjectText</code>](#module_centeredObjectText)  
+**Kind**: inner method of [<code>textEssentials</code>](#module_textEssentials)  
 **Returns**: <code>string</code> - Formatted object  
 
 | Param | Type | Default | Description |
@@ -85,15 +85,12 @@ Returns string containing object values centered in a readable format
 | object | <code>object</code> |  | Object to be formatted |
 | [margin] | <code>number</code> | <code>&#x27;length of longest string&#x27;</code> | Minimum number of characters per line |
 
-<a name="module_highlightText"></a>
+<a name="module_textEssentials..highlightText"></a>
 
-## highlightText
-<a name="module_highlightText..highlightText"></a>
+### textEssentials~highlightText(string, [x], [y], [highlightColor])
+Draws a string with a highlight background
 
-### highlightText~highlightText(string, [x], [y], [highlightColor])
-Draws a string with a rectangle in the background, as if it were highlighted
-
-**Kind**: inner method of [<code>highlightText</code>](#module_highlightText)  
+**Kind**: inner method of [<code>textEssentials</code>](#module_textEssentials)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -102,30 +99,24 @@ Draws a string with a rectangle in the background, as if it were highlighted
 | [y] | <code>number</code> | <code>&#x27;text height&#x27;</code> | y coordinate value |
 | [highlightColor] | <code>number</code> | <code>&#x27;yellow&#x27;</code> | Color of highlight background |
 
-<a name="module_lightOrDarkText"></a>
+<a name="module_textEssentials..lightOrDarkText"></a>
 
-## lightOrDarkText
-<a name="module_lightOrDarkText..lightOrDarkText"></a>
-
-### lightOrDarkText~lightOrDarkText(backgroundColor) ⇒ <code>number</code>
+### textEssentials~lightOrDarkText(backgroundColor) ⇒ <code>number</code>
 Determines if text should be black or white based on background color
 
-**Kind**: inner method of [<code>lightOrDarkText</code>](#module_lightOrDarkText)  
+**Kind**: inner method of [<code>textEssentials</code>](#module_textEssentials)  
 **Returns**: <code>number</code> - Color of text  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | backgroundColor | <code>number</code> | Color of background |
 
-<a name="module_multicoloredText"></a>
+<a name="module_textEssentials..multicoloredText"></a>
 
-## multicoloredText
-<a name="module_multicoloredText..multicoloredText"></a>
-
-### multicoloredText~multicoloredText(string, [x], [y])
+### textEssentials~multicoloredText(string, [x], [y])
 Displays a string with multiple colors that are passed in using special syntax
 
-**Kind**: inner method of [<code>multicoloredText</code>](#module_multicoloredText)  
+**Kind**: inner method of [<code>textEssentials</code>](#module_textEssentials)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -133,15 +124,12 @@ Displays a string with multiple colors that are passed in using special syntax
 | [x] | <code>number</code> | <code>0</code> | x coordintate value |
 | [y] | <code>number</code> | <code>&#x27;text height&#x27;</code> | y coordinate value |
 
-<a name="module_outlineText"></a>
+<a name="module_textEssentials..outlineText"></a>
 
-## outlineText
-<a name="module_outlineText..outlineText"></a>
+### textEssentials~outlineText(string, [x], [y], [outlineColor])
+Draws text with an outline
 
-### outlineText~outlineText(string, [x], [y], [outlineColor])
-Draws a string with an outline
-
-**Kind**: inner method of [<code>outlineText</code>](#module_outlineText)  
+**Kind**: inner method of [<code>textEssentials</code>](#module_textEssentials)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
