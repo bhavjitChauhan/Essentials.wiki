@@ -59,6 +59,24 @@
 <dt><a href="#push">push()</a></dt>
 <dd><p>Equivalent to using <a href="http://processingjs.org/reference/pushMatrix_/">pushMatrix</a> and <a href="http://processingjs.org/reference/pushStyle_/">pushStyle</a>.</p>
 </dd>
+<dt><a href="#rgbToHex">rgbToHex(r, [g], [b])</a> ⇒ <code>string</code></dt>
+<dd><p>Converts RGB to hex color type</p>
+</dd>
+<dt><a href="#hexToRgb">hexToRgb(hex)</a> ⇒ <code>color</code></dt>
+<dd><p>Converts hex to RGB color type</p>
+</dd>
+<dt><a href="#rgbToHsb">rgbToHsb(r, [g], [b])</a> ⇒ <code>string</code></dt>
+<dd><p>Converts RGB to HSB color type</p>
+</dd>
+<dt><a href="#hsbToRgb">hsbToRgb(h, [s], [v])</a> ⇒ <code>string</code></dt>
+<dd><p>Converts HSB to RGB color type</p>
+</dd>
+<dt><a href="#rgb">rgb(x, [s], [v])</a> ⇒ <code>color</code> | <code>array</code></dt>
+<dd><p>Converts hex or HSB to RGB color value</p>
+</dd>
+<dt><a href="#hsb">hsb(x, [g], [b])</a> ⇒ <code>color</code> | <code>array</code></dt>
+<dd><p>Converts hex or RGB to HSB color value</p>
+</dd>
 </dl>
 
 <a name="module_textEssentials"></a>
@@ -366,4 +384,110 @@ Equivalent to using [pushMatrix](http://processingjs.org/reference/pushMatrix_/)
 **Example**  
 ```js
 push();stroke(255);rotate(90);rect(10, 10, 15, 15);pop();// This rectangle will not display the stroke or rotationrect(10, 10, 15, 15);
+```
+<a name="rgbToHex"></a>
+
+## rgbToHex(r, [g], [b]) ⇒ <code>string</code>
+Converts RGB to hex color type
+
+**Kind**: global function  
+**Returns**: <code>string</code> - Hex color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| r | <code>number</code> \| <code>color</code> | Red value or color |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+println(rgbToHex(255, 0, 0));// expected output: #ff0000let c = color(255, 0, 0);println(rgbToHex(c));// expected output: #ff0000
+```
+<a name="hexToRgb"></a>
+
+## hexToRgb(hex) ⇒ <code>color</code>
+Converts hex to RGB color type
+
+**Kind**: global function  
+**Returns**: <code>color</code> - RGB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| hex | <code>string</code> | Hex color value, optional `#`, can be shorthand |
+
+**Example**  
+```js
+let c = hexToRgb('#fff');println(c);// expected output: -1background(c);// expected outcome: white background
+```
+<a name="rgbToHsb"></a>
+
+## rgbToHsb(r, [g], [b]) ⇒ <code>string</code>
+Converts RGB to HSB color type
+
+**Kind**: global function  
+**Returns**: <code>string</code> - HSB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| r | <code>number</code> \| <code>color</code> | Red value or color |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+let c = rgbToHsb(255, 0, 0);println(c);// expected output: -65536colorMode(HSB);background(c);// expected outcome: red background
+```
+<a name="hsbToRgb"></a>
+
+## hsbToRgb(h, [s], [v]) ⇒ <code>string</code>
+Converts HSB to RGB color type
+
+**Kind**: global function  
+**Returns**: <code>string</code> - RGB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| h | <code>number</code> \| <code>color</code> | Hue value or color |
+| [s] | <code>number</code> | Saturation value |
+| [v] | <code>number</code> | Brightness value |
+
+**Example**  
+```js
+let c = hsbToRgb(85, 255, 255);println(c);// expected output: -16711936background(c);// expected outcome: green background
+```
+<a name="rgb"></a>
+
+## rgb(x, [s], [v]) ⇒ <code>color</code> \| <code>array</code>
+Converts hex or HSB to RGB color value
+
+**Kind**: global function  
+**Returns**: <code>color</code> \| <code>array</code> - RGB color value or RGB values array  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>string</code> \| <code>color</code> | Hex, hue or RGB color value |
+| [s] | <code>number</code> | Saturation value |
+| [v] | <code>number</code> | Brightness value |
+
+**Example**  
+```js
+background(rgb('fff'));// expected outcome: white backgroundbackground(rgb(0, 255, 255));// expected outcome: red backgroundprintln(rgb(-1))// expected output: [255, 255, 255]
+```
+<a name="hsb"></a>
+
+## hsb(x, [g], [b]) ⇒ <code>color</code> \| <code>array</code>
+Converts hex or RGB to HSB color value
+
+**Kind**: global function  
+**Returns**: <code>color</code> \| <code>array</code> - RGB color value or RGB values array  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>string</code> \| <code>color</code> | Hex, red or HSB color value |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+colorMode(HSB);background(hsb('fff'));// expected outcome: white backgroundbackground(hsb(255, 0, 0));// expected outcome: red backgroundprintln(hsb(-1))// expected output: [0, 0, 255]
 ```
