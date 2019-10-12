@@ -3,6 +3,8 @@
 <dl>
 <dt><a href="#module_textEssentials">textEssentials</a></dt>
 <dd></dd>
+<dt><a href="#module_colorEssentials">colorEssentials</a></dt>
+<dd></dd>
 </dl>
 
 ## Constants
@@ -135,6 +137,136 @@ Draws text with an outline
 | [y] | <code>number</code> | <code>&#x27;text height&#x27;</code> | y coordinate value |
 | [outlineColor] | <code>number</code> | <code>0</code> | Color of outline |
 
+<a name="module_colorEssentials"></a>
+
+## colorEssentials
+
+* [colorEssentials](#module_colorEssentials)
+    * [~colors](#module_colorEssentials..colors) : <code>object</code>
+    * [~rgbToHex(r, [g], [b])](#module_colorEssentials..rgbToHex) ⇒ <code>string</code>
+    * [~hexToRgb(hex)](#module_colorEssentials..hexToRgb) ⇒ <code>color</code>
+    * [~rgbToHsb(r, [g], [b])](#module_colorEssentials..rgbToHsb) ⇒ <code>string</code>
+    * [~hsbToRgb(h, [s], [v])](#module_colorEssentials..hsbToRgb) ⇒ <code>string</code>
+    * [~rgb(x, [s], [v])](#module_colorEssentials..rgb) ⇒ <code>color</code> \| <code>array</code>
+    * [~hsb(x, [g], [b])](#module_colorEssentials..hsb) ⇒ <code>color</code> \| <code>array</code>
+
+<a name="module_colorEssentials..colors"></a>
+
+### colorEssentials~colors : <code>object</code>
+Object containing CSS color values.
+
+**Kind**: inner constant of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Link**: https://en.wikipedia.org/wiki/Lists_of_colors  
+**Example**  
+```js
+stroke(WHITE);fill(LIGHT_RED);
+```
+<a name="module_colorEssentials..rgbToHex"></a>
+
+### colorEssentials~rgbToHex(r, [g], [b]) ⇒ <code>string</code>
+Converts RGB to hex color type
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>string</code> - Hex color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| r | <code>number</code> \| <code>color</code> | Red value or color |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+println(rgbToHex(255, 0, 0));// expected output: #ff0000let c = color(255, 0, 0);println(rgbToHex(c));// expected output: #ff0000
+```
+<a name="module_colorEssentials..hexToRgb"></a>
+
+### colorEssentials~hexToRgb(hex) ⇒ <code>color</code>
+Converts hex to RGB color type
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>color</code> - RGB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| hex | <code>string</code> | Hex color value, optional `#`, can be shorthand |
+
+**Example**  
+```js
+let c = hexToRgb('#fff');println(c);// expected output: -1background(c);// expected outcome: white background
+```
+<a name="module_colorEssentials..rgbToHsb"></a>
+
+### colorEssentials~rgbToHsb(r, [g], [b]) ⇒ <code>string</code>
+Converts RGB to HSB color type
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>string</code> - HSB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| r | <code>number</code> \| <code>color</code> | Red value or color |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+let c = rgbToHsb(255, 0, 0);println(c);// expected output: -65536colorMode(HSB);background(c);// expected outcome: red background
+```
+<a name="module_colorEssentials..hsbToRgb"></a>
+
+### colorEssentials~hsbToRgb(h, [s], [v]) ⇒ <code>string</code>
+Converts HSB to RGB color type
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>string</code> - RGB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| h | <code>number</code> \| <code>color</code> | Hue value or color |
+| [s] | <code>number</code> | Saturation value |
+| [v] | <code>number</code> | Brightness value |
+
+**Example**  
+```js
+let c = hsbToRgb(85, 255, 255);println(c);// expected output: -16711936background(c);// expected outcome: green background
+```
+<a name="module_colorEssentials..rgb"></a>
+
+### colorEssentials~rgb(x, [s], [v]) ⇒ <code>color</code> \| <code>array</code>
+Converts hex or HSB to RGB color value
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>color</code> \| <code>array</code> - RGB color value or RGB values array  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>string</code> \| <code>color</code> | Hex, hue or RGB color value |
+| [s] | <code>number</code> | Saturation value |
+| [v] | <code>number</code> | Brightness value |
+
+**Example**  
+```js
+background(rgb('fff'));// expected outcome: white backgroundbackground(rgb(0, 255, 255));// expected outcome: red backgroundprintln(rgb(-1))// expected output: [255, 255, 255]
+```
+<a name="module_colorEssentials..hsb"></a>
+
+### colorEssentials~hsb(x, [g], [b]) ⇒ <code>color</code> \| <code>array</code>
+Converts hex or RGB to HSB color value
+
+**Kind**: inner method of [<code>colorEssentials</code>](#module_colorEssentials)  
+**Returns**: <code>color</code> \| <code>array</code> - RGB color value or RGB values array  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>string</code> \| <code>color</code> | Hex, red or HSB color value |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
+
+**Example**  
+```js
+colorMode(HSB);background(hsb('fff'));// expected outcome: white backgroundbackground(hsb(255, 0, 0));// expected outcome: red backgroundprintln(hsb(-1))// expected output: [0, 0, 255]
+```
 <a name="fonts"></a>
 
 ## fonts : <code>object</code>
