@@ -1,6 +1,12 @@
+- [Standard Integration](#standard-integration)
+- [Draw Loop](#draw-loop)
+- [Alternative Integration](#alternative-integration)
+
+---
+
 Apart from the basic example of a static program given in the [README](https://github.com/bhavjitChauhan/Essentials/blob/master/README.md), using Essentials isn't much different from writing a regular Khan Academy program.
 
-## Standard
+## Standard Integration
 To get Essentials up and running, the steps from the README are sufficient.
 ```js
 $.ajaxSetup({ cache: true });
