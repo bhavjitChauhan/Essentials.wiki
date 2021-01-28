@@ -51,24 +51,33 @@
 <dt><a href="#chainAsync">chainAsync(fns)</a></dt>
 <dd><p>Calls multiple functions asynchronously.</p>
 </dd>
-<dt><a href="#clean">clean(fn)</a> ⇒ <code>function</code></dt>
-<dd><p>Khan Academy adds a few lines of code to every function created to prevent
-the webpage from freezing. This can be a hinderance when running more
-resource-intensive code.</p>
-</dd>
 <dt><a href="#complement">complement(fn)</a> ⇒ <code>function</code></dt>
 <dd><p>Returns a function that is the
 <a href="https://en.wikipedia.org/wiki/Negation">negation</a> of the given
 function</p>
 </dd>
+<dt><a href="#clean">clean(fn)</a> ⇒ <code>function</code></dt>
+<dd><p>Khan Academy adds a few lines of code to every function created to prevent
+the webpage from freezing. This can be a hinderance when running more
+resource-intensive code.</p>
+</dd>
 <dt><a href="#generateUUID">generateUUID()</a> ⇒ <code>string</code></dt>
 <dd><p>Generates a <a href="https://en.wikipedia.org/wiki/Universally_unique_identifier">UUID</a>.</p>
+</dd>
+<dt><a href="#getColonTime">getColonTime()</a> ⇒ <code>string</code></dt>
+<dd><p>Returns a string of the form <code>HH:MM:SS</code>.</p>
 </dd>
 <dt><a href="#inherit">inherit(subClass, superClass)</a></dt>
 <dd><p>Efficiently inherits properties from the parent class to the child class.</p>
 </dd>
 <dt><a href="#isFont">isFont(obj)</a></dt>
 <dd><p>Checks if object is a Khan Academy font object.</p>
+</dd>
+<dt><a href="#isImage">isImage(obj)</a></dt>
+<dd><p>Checks if object is a Khan Academy image object.</p>
+</dd>
+<dt><a href="#isSound">isSound(obj)</a></dt>
+<dd><p>Checks if object is a Khan Academy sound object.</p>
 </dd>
 <dt><a href="#mostPerformant">mostPerformant(fns, [iterations])</a> ⇒ <code>Object</code></dt>
 <dd><p>The functions will be called x amount of times. Their times will be how long
@@ -82,32 +91,20 @@ can bypass this using the <a href="#clean">clean</a> function.</p>
 <a href="http://processingjs.org/reference/popMatrix_/">popMatrix</a> and
 <a href="http://processingjs.org/reference/popStyle_/">popStyle</a>.</p>
 </dd>
-<dt><a href="#getColonTime">getColonTime()</a> ⇒ <code>string</code></dt>
-<dd><p>Returns a string of the form <code>HH:MM:SS</code>.</p>
-</dd>
 <dt><a href="#printf">printf(assertion, arguments)</a></dt>
 <dd><p>Prints formatted string to canvas console.</p>
-</dd>
-<dt><a href="#printHTML">printHTML(data)</a></dt>
-<dd><p>Prints HTML to canvas log.</p>
 </dd>
 <dt><a href="#push">push()</a></dt>
 <dd><p>Equivalent to using
 <a href="http://processingjs.org/reference/pushMatrix_/">pushMatrix</a> and
 <a href="http://processingjs.org/reference/pushStyle_/">pushStyle</a>.</p>
 </dd>
+<dt><a href="#randomInt">randomInt([min], max)</a> ⇒ <code>number</code></dt>
+<dd><p>Generates a random integer in a given range.</p>
+</dd>
 <dt><a href="#timeTaken">timeTaken(callback, [id])</a></dt>
 <dd><p>Measures the time it takes for a function to execute and logs to browser
 console.</p>
-</dd>
-<dt><a href="#isImage">isImage(obj)</a></dt>
-<dd><p>Checks if object is a Khan Academy image object.</p>
-</dd>
-<dt><a href="#isSound">isSound(obj)</a></dt>
-<dd><p>Checks if object is a Khan Academy sound object.</p>
-</dd>
-<dt><a href="#randomInt">randomInt([min], max)</a> ⇒ <code>number</code></dt>
-<dd><p>Generates a random integer in a given range.</p>
 </dd>
 </dl>
 
@@ -119,10 +116,10 @@ console.</p>
     * [~RED](#module_Color..RED)
     * [~GREEN](#module_Color..GREEN)
     * [~BLUE](#module_Color..BLUE)
-    * [~RGBToHSB(x, [g], [b])](#module_Color..RGBToHSB) ⇒ <code>string</code>
     * [~hexToRGB(hex)](#module_Color..hexToRGB) ⇒ <code>color</code>
-    * [~RGBToHex(x, [g], [b])](#module_Color..RGBToHex) ⇒ <code>string</code>
     * [~HSBToRGB(x, [s], [v])](#module_Color..HSBToRGB) ⇒ <code>string</code>
+    * [~RGBToHex(x, [g], [b])](#module_Color..RGBToHex) ⇒ <code>string</code>
+    * [~RGBToHSB(x, [g], [b])](#module_Color..RGBToHSB) ⇒ <code>string</code>
     * [~toHSB(x, [g], [b])](#module_Color..toHSB) ⇒ <code>color</code> \| <code>array</code>
     * [~toRGB(x, [s], [v])](#module_Color..toRGB) ⇒ <code>color</code> \| <code>array</code>
 
@@ -180,29 +177,6 @@ let c = color(BLUE, 50);
 fill(c);
 square(25, 25, 25);
 ```
-<a name="module_Color..RGBToHSB"></a>
-
-### Color~RGBToHSB(x, [g], [b]) ⇒ <code>string</code>
-Converts RGB to HSB color type
-
-**Kind**: inner method of [<code>Color</code>](#module_Color)  
-**Returns**: <code>string</code> - HSB color value  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| x | <code>number</code> \| <code>color</code> | Red value or color |
-| [g] | <code>number</code> | Green value |
-| [b] | <code>number</code> | Blue value |
-
-**Example**  
-```js
-let c = RGBToHSB(255, 0, 0);
-println(c);
-// expected output: -65536
-colorMode(HSB);
-background(c);
-// expected outcome: red background
-```
 <a name="module_Color..hexToRGB"></a>
 
 ### Color~hexToRGB(hex) ⇒ <code>color</code>
@@ -222,6 +196,28 @@ println(c);
 // expected output: -1
 background(c);
 // expected outcome: white background
+```
+<a name="module_Color..HSBToRGB"></a>
+
+### Color~HSBToRGB(x, [s], [v]) ⇒ <code>string</code>
+Converts HSB to RGB color type
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Returns**: <code>string</code> - RGB color value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>number</code> \| <code>color</code> | Hue value or color |
+| [s] | <code>number</code> | Saturation value |
+| [v] | <code>number</code> | Brightness value |
+
+**Example**  
+```js
+let c = HSBToRGB(85, 255, 255);
+println(c);
+// expected output: -16711936
+background(c);
+// expected outcome: green background
 ```
 <a name="module_Color..RGBToHex"></a>
 
@@ -248,27 +244,28 @@ let c = RED;
 println(RGBToHex(c));
 // expected output: #ff0000
 ```
-<a name="module_Color..HSBToRGB"></a>
+<a name="module_Color..RGBToHSB"></a>
 
-### Color~HSBToRGB(x, [s], [v]) ⇒ <code>string</code>
-Converts HSB to RGB color type
+### Color~RGBToHSB(x, [g], [b]) ⇒ <code>string</code>
+Converts RGB to HSB color type
 
 **Kind**: inner method of [<code>Color</code>](#module_Color)  
-**Returns**: <code>string</code> - RGB color value  
+**Returns**: <code>string</code> - HSB color value  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| x | <code>number</code> \| <code>color</code> | Hue value or color |
-| [s] | <code>number</code> | Saturation value |
-| [v] | <code>number</code> | Brightness value |
+| x | <code>number</code> \| <code>color</code> | Red value or color |
+| [g] | <code>number</code> | Green value |
+| [b] | <code>number</code> | Blue value |
 
 **Example**  
 ```js
-let c = HSBToRGB(85, 255, 255);
+let c = RGBToHSB(255, 0, 0);
 println(c);
-// expected output: -16711936
+// expected output: -65536
+colorMode(HSB);
 background(c);
-// expected outcome: green background
+// expected outcome: red background
 ```
 <a name="module_Color..toHSB"></a>
 
@@ -337,14 +334,14 @@ println(toRGB(-1))
 * [Text](#module_Text)
     * [~font(name, [size], ...properties)](#module_Text..font) ⇒ <code>font</code>
     * [~formatDuration(ms)](#module_Text..formatDuration) ⇒ <code>string</code>
-    * [~multicoloredText(string, x, y)](#module_Text..multicoloredText)
     * [~highlightText(string, [x], [y], [highlightColor])](#module_Text..highlightText)
-    * [~pluralize(value, word, [plural])](#module_Text..pluralize)
-    * [~ordinalSuffix(n)](#module_Text..ordinalSuffix) ⇒ <code>string</code>
-    * [~wordWrap(str, max, [br])](#module_Text..wordWrap)
     * [~lightOrDarkText(backgroundColor)](#module_Text..lightOrDarkText) ⇒ <code>number</code>
-    * [~underlineText(string, x, y, [underlineColor], [underlineWeight])](#module_Text..underlineText)
+    * [~multicoloredText(string, x, y)](#module_Text..multicoloredText)
+    * [~ordinalSuffix(n)](#module_Text..ordinalSuffix) ⇒ <code>string</code>
     * [~outlineText(string, x, y, [outlineColor])](#module_Text..outlineText)
+    * [~pluralize(value, word, [plural])](#module_Text..pluralize)
+    * [~underlineText(string, x, y, [underlineColor], [underlineWeight])](#module_Text..underlineText)
+    * [~wordWrap(str, max, [br])](#module_Text..wordWrap)
 
 <a name="module_Text..font"></a>
 
@@ -421,25 +418,6 @@ let martianDay = 88775244;
 console.log(formatDuration(martianDay));
 // expected output: '1 day, 39 minutes, 35 seconds, 244 milliseconds'
 ```
-<a name="module_Text..multicoloredText"></a>
-
-### Text~multicoloredText(string, x, y)
-Draws text with multiple colors that are passed in using special syntax
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| string | <code>string</code> | Input string |
-| x | <code>number</code> | x-coordinate value |
-| y | <code>number</code> | y-coordinate value |
-
-**Example**  
-```js
-let str = 'Multi-[255,0,0]Colored\n[0,255,0]Text';
-fill(BLUE);
-multicoloredText(str, 25, 25);
-```
 <a name="module_Text..highlightText"></a>
 
 ### Text~highlightText(string, [x], [y], [highlightColor])
@@ -465,6 +443,99 @@ highlightText(str, 25, 25);
 let str = 'Highlighted\nText';
 fill(LIGHTGREEN);
 highlightText(str, 25, 25, BLACK);
+```
+<a name="module_Text..lightOrDarkText"></a>
+
+### Text~lightOrDarkText(backgroundColor) ⇒ <code>number</code>
+Determines if text should be black or white based on background color
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>number</code> - Color of text  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| backgroundColor | <code>number</code> | Color of background |
+
+**Example**  
+```js
+let h = 0,
+    s = 0,
+    b = 0;
+colorMode(HSB);
+textAlign(CENTER, CENTER);
+textSize(50);
+draw = function() {
+    h = frameCount % 255;
+    s = frameCount % 255;
+    b = frameCount % 255;
+    let TEST_COLOR = color(h, s, b);
+    background(TEST_COLOR);
+    fill(lightOrDarkText(hex(h, 2) + hex(s, 2) + hex(b, 2)));
+    text("TEXT", width / 2, height / 2);
+};
+```
+<a name="module_Text..multicoloredText"></a>
+
+### Text~multicoloredText(string, x, y)
+Draws text with multiple colors that are passed in using special syntax
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| string | <code>string</code> | Input string |
+| x | <code>number</code> | x-coordinate value |
+| y | <code>number</code> | y-coordinate value |
+
+**Example**  
+```js
+let str = 'Multi-[255,0,0]Colored\n[0,255,0]Text';
+fill(BLUE);
+multicoloredText(str, 25, 25);
+```
+<a name="module_Text..ordinalSuffix"></a>
+
+### Text~ordinalSuffix(n) ⇒ <code>string</code>
+Takes a number and returns it as a string with the correct ordinal indicator
+suffix.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - Number with ordinal suffix.  
+**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| n | <code>number</code> \| <code>string</code> | Number |
+
+**Example**  
+```js
+println(ordinalSuffix(123));
+// expected output: '123rd'
+```
+<a name="module_Text..outlineText"></a>
+
+### Text~outlineText(string, x, y, [outlineColor])
+Draws text with an outline.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| string | <code>string</code> |  | String to be outlined |
+| x | <code>number</code> |  | x-coordinate value |
+| y | <code>number</code> |  | y-coordinate value |
+| [outlineColor] | <code>number</code> | <code>BLACK</code> | Color of outline |
+
+**Example**  
+```js
+let str = 'Outlined\nText';
+outlineText(str, 25, 25);
+```
+**Example**  
+```js
+let str = 'Outlined\nText';
+fill(BLACK);
+outlineText(str, 25, 25, ORANGE);
 ```
 <a name="module_Text..pluralize"></a>
 
@@ -501,24 +572,32 @@ let people = 2;
 printf('% %.', people, pluralize(people, 'person', 'people'));
 // expected output: '2 people.'
 ```
-<a name="module_Text..ordinalSuffix"></a>
+<a name="module_Text..underlineText"></a>
 
-### Text~ordinalSuffix(n) ⇒ <code>string</code>
-Takes a number and returns it as a string with the correct ordinal indicator
-suffix.
+### Text~underlineText(string, x, y, [underlineColor], [underlineWeight])
+Draws text underlined.
 
 **Kind**: inner method of [<code>Text</code>](#module_Text)  
-**Returns**: <code>string</code> - Number with ordinal suffix.  
-**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| n | <code>number</code> \| <code>string</code> | Number |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| string | <code>string</code> |  | Text to be underlined |
+| x | <code>number</code> |  | x-coordinate value |
+| y | <code>number</code> |  | y-coordinate value |
+| [underlineColor] | <code>color</code> | <code>BLACK</code> | Color of underline |
+| [underlineWeight] | <code>number</code> |  | Weight of underline |
 
 **Example**  
 ```js
-println(ordinalSuffix(123));
-// expected output: '123rd'
+let str = 'Underlined\nText';
+fill(BLACK);
+underlineText(str, 25, 25);
+```
+**Example**  
+```js
+let str = 'Underlined\nText';
+fill(BLACK);
+underlineText(str, 25, 25, RED, 5);
 ```
 <a name="module_Text..wordWrap"></a>
 
@@ -548,104 +627,50 @@ let customWrappedStr = wordWrap(str, 32, '<br>');
 println(customWrappedStr);
 // expected output: 'Lorem ipsum dolor sit amet,<br>consectetur adipiscing elit.<br>Fusce tempus.'
 ```
-<a name="module_Text..lightOrDarkText"></a>
-
-### Text~lightOrDarkText(backgroundColor) ⇒ <code>number</code>
-Determines if text should be black or white based on background color
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-**Returns**: <code>number</code> - Color of text  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| backgroundColor | <code>number</code> | Color of background |
-
-**Example**  
-```js
-let h = 0,
-    s = 0,
-    b = 0;
-colorMode(HSB);
-textAlign(CENTER, CENTER);
-textSize(50);
-draw = function() {
-    h = frameCount % 255;
-    s = frameCount % 255;
-    b = frameCount % 255;
-    let TEST_COLOR = color(h, s, b);
-    background(TEST_COLOR);
-    fill(lightOrDarkText(hex(h, 2) + hex(s, 2) + hex(b, 2)));
-    text("TEXT", width / 2, height / 2);
-};
-```
-<a name="module_Text..underlineText"></a>
-
-### Text~underlineText(string, x, y, [underlineColor], [underlineWeight])
-Draws text underlined.
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| string | <code>string</code> |  | Text to be underlined |
-| x | <code>number</code> |  | x-coordinate value |
-| y | <code>number</code> |  | y-coordinate value |
-| [underlineColor] | <code>color</code> | <code>BLACK</code> | Color of underline |
-| [underlineWeight] | <code>number</code> |  | Weight of underline |
-
-**Example**  
-```js
-let str = 'Underlined\nText';
-fill(BLACK);
-underlineText(str, 25, 25);
-```
-**Example**  
-```js
-let str = 'Underlined\nText';
-fill(BLACK);
-underlineText(str, 25, 25, RED, 5);
-```
-<a name="module_Text..outlineText"></a>
-
-### Text~outlineText(string, x, y, [outlineColor])
-Draws text with an outline.
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| string | <code>string</code> |  | String to be outlined |
-| x | <code>number</code> |  | x-coordinate value |
-| y | <code>number</code> |  | y-coordinate value |
-| [outlineColor] | <code>number</code> | <code>BLACK</code> | Color of outline |
-
-**Example**  
-```js
-let str = 'Outlined\nText';
-outlineText(str, 25, 25);
-```
-**Example**  
-```js
-let str = 'Outlined\nText';
-fill(BLACK);
-outlineText(str, 25, 25, ORANGE);
-```
 <a name="module_Shape"></a>
 
 ## Shape
 
 * [Shape](#module_Shape)
+    * [~blurRect(x, y, width, height, size)](#module_Shape..blurRect)
+    * [~circle(x, y, radius)](#module_Shape..circle)
     * [~cylinder(x, y, width, height)](#module_Shape..cylinder)
     * [~donut(x, y, majorDiameter, minorDiameter)](#module_Shape..donut)
+    * [~drawShape(fn, [close], [mode])](#module_Shape..drawShape)
     * [~heart(x, y, radius)](#module_Shape..heart)
     * [~parallelogram(ax, ay, bx, by, cx, cy)](#module_Shape..parallelogram)
-    * [~blurRect(x, y, width, height, size)](#module_Shape..blurRect)
-    * [~rhombus(ax, ay, bx, by, cx, cy)](#module_Shape..rhombus)
-    * [~circle(x, y, radius)](#module_Shape..circle)
     * [~polygon(x, y, sides, radius, [rotation])](#module_Shape..polygon)
-    * [~drawShape(fn, [close], [mode])](#module_Shape..drawShape)
-    * [~star(x, y, externalRadius, [spikes], [rotation])](#module_Shape..star)
+    * [~rhombus(ax, ay, bx, by, cx, cy)](#module_Shape..rhombus)
     * [~square(x, y, side, [radius])](#module_Shape..square)
+    * [~star(x, y, externalRadius, [spikes], [rotation])](#module_Shape..star)
+
+<a name="module_Shape..blurRect"></a>
+
+### Shape~blurRect(x, y, width, height, size)
+Faster blur effect on a rectangular selection.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>number</code> | x-coordinate of the rectangle |
+| y | <code>number</code> | y-coordinate of the rectangle |
+| width | <code>number</code> | width or the rectangle |
+| height | <code>number</code> | height of the rectangle |
+| size | <code>number</code> | intensity of blur |
+
+<a name="module_Shape..circle"></a>
+
+### Shape~circle(x, y, radius)
+Alias for `ellipse()` without the seperate `width` and `height` parameters.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| x | <code>number</code> | x-coordinate of the circle |
+| y | <code>number</code> | y-coordinate of the circle |
+| radius | <code>number</code> | redius of the circle |
 
 <a name="module_Shape..cylinder"></a>
 
@@ -684,6 +709,40 @@ Draws a donut.
 **Example**  
 ```js
 donut(100, 100, 100, 50);
+```
+<a name="module_Shape..drawShape"></a>
+
+### Shape~drawShape(fn, [close], [mode])
+Alias for `beginShape()`/`endShape()`.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fn | <code>function</code> | Shape function |
+| [close] | <code>CLOSE</code> \| <code>boolean</code> | Whether to close the shape |
+| [mode] | <code>POINTS</code> \| <code>LINES</code> \| <code>TRIANGLES</code> \| <code>TRIANGLE\_FAN</code> \| <code>TRIANGLE\_STRIP</code> \| <code>QUADS</code> \| <code>QUAD\_STRIP</code> | Shape mode |
+
+**Example**  
+```js
+drawShape(function() {
+    vertex(100, 100);
+    vertex(200, 100);
+    vertex(200, 200);
+    vertex(100, 200);
+}, CLOSE);
+// expected outcome: square
+```
+**Example**  
+```js
+strokeWeight(5);
+drawShape(function() {
+    vertex(100, 100);
+    vertex(200, 100);
+    vertex(200, 200);
+    vertex(100, 200);
+}, false, POINTS);
+// expected outcome: points in a square formation
 ```
 <a name="module_Shape..heart"></a>
 
@@ -725,56 +784,6 @@ Draws a parallelogram.
 ```js
 parallelogram(50, 50, 200, 50, 100, 100);
 ```
-<a name="module_Shape..blurRect"></a>
-
-### Shape~blurRect(x, y, width, height, size)
-Faster blur effect on a rectangular selection.
-
-**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| x | <code>number</code> | x-coordinate of the rectangle |
-| y | <code>number</code> | y-coordinate of the rectangle |
-| width | <code>number</code> | width or the rectangle |
-| height | <code>number</code> | height of the rectangle |
-| size | <code>number</code> | intensity of blur |
-
-<a name="module_Shape..rhombus"></a>
-
-### Shape~rhombus(ax, ay, bx, by, cx, cy)
-Draws a rhombus.
-
-**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
-**Link**: khanacademy.org/cs/-/4747962019348480  
-**See**: parallelogram  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| ax | <code>number</code> | x-coordinate of the first vertex |
-| ay | <code>number</code> | y-coordinate of the first vertex |
-| bx | <code>number</code> | x-coordinate of the second vertex |
-| by | <code>number</code> | y-coordinate of the second vertex |
-| cx | <code>number</code> | x-coordinate of the third vertex |
-| cy | <code>number</code> | y-coordinate of the third vertex |
-
-**Example**  
-```js
-rhombus(50, 100, 100, 50, 100, 100);
-```
-<a name="module_Shape..circle"></a>
-
-### Shape~circle(x, y, radius)
-Alias for `ellipse()` without the seperate `width` and `height` parameters.
-
-**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| x | <code>number</code> | x-coordinate of the circle |
-| y | <code>number</code> | y-coordinate of the circle |
-| radius | <code>number</code> | redius of the circle |
-
 <a name="module_Shape..polygon"></a>
 
 ### Shape~polygon(x, y, sides, radius, [rotation])
@@ -803,40 +812,42 @@ polygon(100, 100, 5, 100, 180);
 angleMode = 'radians';
 polygon(100, 100, 5, 100, PI);
 ```
-<a name="module_Shape..drawShape"></a>
+<a name="module_Shape..rhombus"></a>
 
-### Shape~drawShape(fn, [close], [mode])
-Alias for `beginShape()`/`endShape()`.
+### Shape~rhombus(ax, ay, bx, by, cx, cy)
+Draws a rhombus.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+**Link**: khanacademy.org/cs/-/4747962019348480  
+**See**: parallelogram  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| fn | <code>function</code> | Shape function |
-| [close] | <code>CLOSE</code> \| <code>boolean</code> | Whether to close the shape |
-| [mode] | <code>POINTS</code> \| <code>LINES</code> \| <code>TRIANGLES</code> \| <code>TRIANGLE\_FAN</code> \| <code>TRIANGLE\_STRIP</code> \| <code>QUADS</code> \| <code>QUAD\_STRIP</code> | Shape mode |
+| ax | <code>number</code> | x-coordinate of the first vertex |
+| ay | <code>number</code> | y-coordinate of the first vertex |
+| bx | <code>number</code> | x-coordinate of the second vertex |
+| by | <code>number</code> | y-coordinate of the second vertex |
+| cx | <code>number</code> | x-coordinate of the third vertex |
+| cy | <code>number</code> | y-coordinate of the third vertex |
 
 **Example**  
 ```js
-drawShape(function() {
-    vertex(100, 100);
-    vertex(200, 100);
-    vertex(200, 200);
-    vertex(100, 200);
-}, CLOSE);
-// expected outcome: square
+rhombus(50, 100, 100, 50, 100, 100);
 ```
-**Example**  
-```js
-strokeWeight(5);
-drawShape(function() {
-    vertex(100, 100);
-    vertex(200, 100);
-    vertex(200, 200);
-    vertex(100, 200);
-}, false, POINTS);
-// expected outcome: points in a square formation
-```
+<a name="module_Shape..square"></a>
+
+### Shape~square(x, y, side, [radius])
+Alias for `rect()` without the seperate `width` and `height` parameters.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of the square |
+| y | <code>number</code> |  | y-coordinate of the square |
+| side | <code>number</code> |  | side size of the square |
+| [radius] | <code>number</code> | <code>0</code> | radius of corners |
+
 <a name="module_Shape..star"></a>
 
 ### Shape~star(x, y, externalRadius, [spikes], [rotation])
@@ -861,20 +872,6 @@ star(100, 100, 50);
 ```js
 star(100, 100, 50, 7, 10);
 ```
-<a name="module_Shape..square"></a>
-
-### Shape~square(x, y, side, [radius])
-Alias for `rect()` without the seperate `width` and `height` parameters.
-
-**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| x | <code>number</code> |  | x-coordinate of the square |
-| y | <code>number</code> |  | y-coordinate of the square |
-| side | <code>number</code> |  | side size of the square |
-| [radius] | <code>number</code> | <code>0</code> | radius of corners |
-
 <a name="WIDTH"></a>
 
 ## WIDTH
@@ -996,6 +993,28 @@ chainAsync([
     }
 ]);
 ```
+<a name="complement"></a>
+
+## complement(fn) ⇒ <code>function</code>
+Returns a function that is the
+[negation](https://en.wikipedia.org/wiki/Negation) of the given
+function
+
+**Kind**: global function  
+**Returns**: <code>function</code> - Complement function  
+**Link**: https://www.30secondsofcode.org/js/s/complement  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| fn | <code>function</code> | Given function |
+
+**Example**  
+```js
+const isEven = function(num) {
+    return num % 2 === 0;
+}
+const isOdd = complement(isEven);
+```
 <a name="clean"></a>
 
 ## clean(fn) ⇒ <code>function</code>
@@ -1029,34 +1048,25 @@ const drawEllipses = clean(function() {
     }
 });
 ```
-<a name="complement"></a>
-
-## complement(fn) ⇒ <code>function</code>
-Returns a function that is the
-[negation](https://en.wikipedia.org/wiki/Negation) of the given
-function
-
-**Kind**: global function  
-**Returns**: <code>function</code> - Complement function  
-**Link**: https://www.30secondsofcode.org/js/s/complement  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| fn | <code>function</code> | Given function |
-
-**Example**  
-```js
-const isEven = function(num) {
-    return num % 2 === 0;
-}
-const isOdd = complement(isEven);
-```
 <a name="generateUUID"></a>
 
 ## generateUUID() ⇒ <code>string</code>
 Generates a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier).
 
 **Kind**: global function  
+<a name="getColonTime"></a>
+
+## getColonTime() ⇒ <code>string</code>
+Returns a string of the form `HH:MM:SS`.
+
+**Kind**: global function  
+**Returns**: <code>string</code> - Formatted time  
+**Link**: https://www.30secondsofcode.org/js/s/get-colon-time-from-date  
+**Example**  
+```js
+println(getColorTime());
+// expected outcome: Time in the form of `HH:MM:SS`
+```
 <a name="inherit"></a>
 
 ## inherit(subClass, superClass)
@@ -1113,6 +1123,40 @@ let f = font('monospace');
 println(isFont(f));
 // expected output: true
 ```
+<a name="isImage"></a>
+
+## isImage(obj)
+Checks if object is a Khan Academy image object.
+
+**Kind**: global function  
+
+| Param | Type |
+| --- | --- |
+| obj | <code>Object</code> | 
+
+**Example**  
+```js
+let i = getImage("avatars/leaf-green");
+println(isImage(i));
+// expected output: true
+```
+<a name="isSound"></a>
+
+## isSound(obj)
+Checks if object is a Khan Academy sound object.
+
+**Kind**: global function  
+
+| Param | Type |
+| --- | --- |
+| obj | <code>Object</code> | 
+
+**Example**  
+```js
+let s = getSound("retro/boom1");
+println(isSound(s));
+// expected output: true
+```
 <a name="mostPerformant"></a>
 
 ## mostPerformant(fns, [iterations]) ⇒ <code>Object</code>
@@ -1163,19 +1207,6 @@ pop();
 // This rectangle will not display the stroke or rotation
 rect(10, 10, 15, 15);
 ```
-<a name="getColonTime"></a>
-
-## getColonTime() ⇒ <code>string</code>
-Returns a string of the form `HH:MM:SS`.
-
-**Kind**: global function  
-**Returns**: <code>string</code> - Formatted time  
-**Link**: https://www.30secondsofcode.org/js/s/get-colon-time-from-date  
-**Example**  
-```js
-println(getColorTime());
-// expected outcome: Time in the form of `HH:MM:SS`
-```
 <a name="printf"></a>
 
 ## printf(assertion, arguments)
@@ -1199,22 +1230,6 @@ printf('Hello %!', 'World');
 printf('% \\% %', 'A', 'B');
 // expected output: 'A % B'
 ```
-<a name="printHTML"></a>
-
-## printHTML(data)
-Prints HTML to canvas log.
-
-**Kind**: global function  
-**See**: $canvasLog  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>string</code> | Text to be printed to canvas log |
-
-**Example**  
-```js
-printHTML('<marquee>Hello World!</marquee>');
-```
 <a name="push"></a>
 
 ## push()
@@ -1233,6 +1248,27 @@ rect(10, 10, 15, 15);
 pop();
 // This rectangle will not display the stroke or rotation
 rect(10, 10, 15, 15);
+```
+<a name="randomInt"></a>
+
+## randomInt([min], max) ⇒ <code>number</code>
+Generates a random integer in a given range.
+
+**Kind**: global function  
+**Returns**: <code>number</code> - Generated integer  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [min] | <code>number</code> | <code>0</code> | Minimum value |
+| max | <code>number</code> |  | Maximum value |
+
+**Example**  
+```js
+printf('Random integer between 1 and 5 (inclusive): %', randomInt(1, 5));
+```
+**Example**  
+```js
+printf('Random integer between 0 and 5 (inclusive): %', randomInt(5));
 ```
 <a name="timeTaken"></a>
 
@@ -1265,59 +1301,4 @@ timeTaken(function() {
     for(let i = 0; i < 1e2; i++) { println(i); }
 }, '100');
 // possible output: 'timeTaken#100: 100.000000000000 ms'
-```
-<a name="isImage"></a>
-
-## isImage(obj)
-Checks if object is a Khan Academy image object.
-
-**Kind**: global function  
-
-| Param | Type |
-| --- | --- |
-| obj | <code>Object</code> | 
-
-**Example**  
-```js
-let i = getImage("avatars/leaf-green");
-println(isImage(i));
-// expected output: true
-```
-<a name="isSound"></a>
-
-## isSound(obj)
-Checks if object is a Khan Academy sound object.
-
-**Kind**: global function  
-
-| Param | Type |
-| --- | --- |
-| obj | <code>Object</code> | 
-
-**Example**  
-```js
-let s = getSound("retro/boom1");
-println(isSound(s));
-// expected output: true
-```
-<a name="randomInt"></a>
-
-## randomInt([min], max) ⇒ <code>number</code>
-Generates a random integer in a given range.
-
-**Kind**: global function  
-**Returns**: <code>number</code> - Generated integer  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [min] | <code>number</code> | <code>0</code> | Minimum value |
-| max | <code>number</code> |  | Maximum value |
-
-**Example**  
-```js
-printf('Random integer between 1 and 5 (inclusive): %', randomInt(1, 5));
-```
-**Example**  
-```js
-printf('Random integer between 0 and 5 (inclusive): %', randomInt(5));
 ```
