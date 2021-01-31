@@ -12,7 +12,7 @@
 
 By default, Khan Academy uses JSHint to disallow some functionality in the Khan
 Academy Processing Environment (KAPE). By using the `ignore` [JSHint directive](https://jshint.com/docs/)
-some features from newer ECMAScript revision features.
+some features from newer ECMAScript revisions become available.
 
 ## ES6+ Features
 
@@ -24,7 +24,7 @@ documentation
 
 [ECMAScript 6](https://262.ecma-international.org/6.0/) introduced the `let` and `const` keywords to JavaScript.
 
-The KAPE environment treats `var`, `let` and `const` the same. They are merely decorative.
+The KAPE treats `var`, `let` and `const` the same. They are merely aesthetic.
 
 #### Example
 ```js
@@ -70,11 +70,11 @@ output](https://i.ibb.co/hHhZnZH/chrome-UCfvw-Ru1-AZ.png)
 Google Chrome and Firefox both offer their own suite of developer tools; Chrome
 offers
 [Chrome DevTools](https://developers.google.com/web/tools/chrome-devtools/?utm_source=devtools),
-Firefox has its [Developer Tools](https://developer.mozilla.org/en-US/docs/Tools).
+and Firefox has its [Developer Tools](https://developer.mozilla.org/en-US/docs/Tools).
 
 ## Libraries
 The following libraries are dependencies for the Khan Academy website, there
-is no additional wait times or boilerplate code to use them.
+are no additional wait times or boilerplate code to use them.
 
 The only caveat being that Khan Academy doesn't use the latest version of these
 libraries. Some "newer" features may be missing.
