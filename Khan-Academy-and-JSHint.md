@@ -81,21 +81,21 @@ libraries. Some "newer" features may be missing.
 
 [Live Example](https://www.khanacademy.org/cs/-/5087622709329920)
 
-### jQuery
+### jQuery 2.1.1
 [Website](https://jquery.com/) |
 [Documentation](https://api.jquery.com/) |
 [Source](https://github.com/jquery/jquery)
 
 jQuery is a fast, small, and feature-rich JavaScript library. It makes things like HTML document traversal and manipulation, event handling, animation, and Ajax much simpler with an easy-to-use API that works across a multitude of browsers
 
-### Underscore
+### Underscore 1.4.4
 [Documentation](https://cdn.rawgit.com/jashkenas/underscore/1.4.4/index.html) |
 [Source](https://github.com/jashkenas/underscore)
 
 Underscore is a JavaScript library that provides a whole mess of useful
 functional programming helpers without extending any built-in objects.
 
-### Backbone
+### Backbone 1.0.0
 [Documentation](https://backbonejs.org/) |
 [Source](https://github.com/jashkenas/backbone)
 
