@@ -62,7 +62,7 @@ $.getScript('https://cdn.jsdelivr.net/gh/bhavjitChauhan/essentials@1/essentials.
 
 [Live Example](https://www.khanacademy.org/cs/-/4787689963864064)
 
-## Local Builds
+## Khan Academy Builds
 
 To use the local builds simply copy the code directly from the [build](https://github.com/bhavjitChauhan/Essentials/tree/master/build) directory suffixed with `ka` or use the custom [Essentials Builder](https://bhavjitchauhan.github.io/Essentials/builder.html) to generate the components you need.
 
