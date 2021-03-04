@@ -19,6 +19,6 @@ Essentials can be used in programs in two ways. The jsDelivr CDN can be used for
 
 Use this [jsDelivr tool](https://www.jsdelivr.com/package/gh/bhavjitChauhan/Essentials) or the custom [Essentials Builder](https://bhavjitchauhan.github.io/Essentials/builder.html) to select which components to load in your program. Use the generated URL instead of the default provided in the [README](https://github.com/bhavjitChauhan/Essentials/blob/master/README.md). Note that all Essentials "modules" depend on the Essentials Core.
 
-### Local
+### Khan Academy
 
-Use the custom [Essentials Builder](https://bhavjitchauhan.github.io/Essentials/builder.html) to select components to use in your program directly. Copy the code from the raw URL and paste it in your program.
+Use the custom [Essentials Builder](https://bhavjitchauhan.github.io/Essentials/builder.html) to select components to use in your program directly. Copy the code from the raw URL and paste it into your program.
