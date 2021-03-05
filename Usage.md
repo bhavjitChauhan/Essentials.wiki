@@ -20,6 +20,16 @@ $.getScript('https://cdn.jsdelivr.net/gh/bhavjitChauhan/essentials@1/essentials.
 );
 ```
 
+Alternatively, code can be stored in a `main` function which is called when the library is loaded.
+
+```js
+function main() {
+    // your code here
+}
+$.ajaxSetup({ cache: true });
+$.getScript('https://cdn.jsdelivr.net/gh/bhavjitChauhan/essentials@1/essentials.min.js', main);
+```
+
 ## Draw Loop
 
 To use Essentials with a program that utilizes the draw loop, a `main` function is suggested.
