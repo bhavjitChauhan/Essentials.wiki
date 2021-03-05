@@ -68,9 +68,10 @@ $.getScript('https://cdn.jsdelivr.net/gh/bhavjitChauhan/essentials@1/essentials.
 // your code here
 ```
 
-> This approach is not recommended as it might fall into a continuous feedback loop if Khan Academy disables this functionality, the jsDelivr service goes down, or a problem with Essentials arises.
-
 [Live Example](https://www.khanacademy.org/cs/-/4787689963864064)
+
+:warning: | This approach is not recommended as it might fall into a continuous feedback loop if Khan Academy disables this functionality, the jsDelivr service goes down, or a problem with Essentials arises.
+:---: | :---
 
 ## Khan Academy Builds
 
