@@ -1,6 +1,6 @@
-Essentials is made up of four components.
+The Essentials library is comprised of four components.
 
-![Essentials Component Structure](https://i.imgur.com/25Nirgf.png)
+![Essentials Component Structure](https://i.imgur.com/NlCJ42J.png)
 
 - **Essentials Core**
     - 16 subcomponents: [`attempt`](https://bhavjitchauhan.github.io/Essentials/global.html#attempt), [`chainAsync`](https://bhavjitchauhan.github.io/Essentials/global.html#chainAsync), [`clean`](https://bhavjitchauhan.github.io/Essentials/global.html#clean), [`complement`](https://bhavjitchauhan.github.io/Essentials/global.html#complement), [`generateUUID`](https://bhavjitchauhan.github.io/Essentials/global.html#generateUUID), [`getColonTime`](https://bhavjitchauhan.github.io/Essentials/global.html#getColonTime), [`inherit`](https://bhavjitchauhan.github.io/Essentials/global.html#inherit), [`isFont`](https://bhavjitchauhan.github.io/Essentials/global.html#isFont), [`isImage`](https://bhavjitchauhan.github.io/Essentials/global.html#isImage), [`isSound`](https://bhavjitchauhan.github.io/Essentials/global.html#isSound), [`mostPerformant`](https://bhavjitchauhan.github.io/Essentials/global.html#mostPerformant), [`pop`](https://bhavjitchauhan.github.io/Essentials/global.html#pop), [`printf`](https://bhavjitchauhan.github.io/Essentials/global.html#printf), [`push`](https://bhavjitchauhan.github.io/Essentials/global.html#push), [`randomInt`](https://bhavjitchauhan.github.io/Essentials/global.html#randomInt), [`timeTaken`](https://bhavjitchauhan.github.io/Essentials/global.html#timeTaken).
