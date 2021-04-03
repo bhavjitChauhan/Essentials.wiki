@@ -96,7 +96,7 @@ Underscore is a JavaScript library that provides a whole mess of useful
 functional programming helpers without extending any built-in objects.
 
 ### Backbone 1.0.0
-[Documentation](https://backbonejs.org/) |
+[Documentation](https://cdn.rawgit.com/jashkenas/backbone/1.0.0/index.html) |
 [Source](https://github.com/jashkenas/backbone)
 
 Backbone.js gives structure to web applications by providing models with
