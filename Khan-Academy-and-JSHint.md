@@ -90,14 +90,14 @@ jQuery is a fast, small, and feature-rich JavaScript library. It makes things li
 
 ### Underscore 1.4.4
 [Documentation](https://cdn.rawgit.com/jashkenas/underscore/1.4.4/index.html) |
-[Source](https://github.com/jashkenas/underscore)
+[Source](https://github.com/jashkenas/underscore/tree/484bdb43ec4a9dd6a40e60a2d25317bec7aeb43f)
 
 Underscore is a JavaScript library that provides a whole mess of useful
 functional programming helpers without extending any built-in objects.
 
 ### Backbone 1.0.0
 [Documentation](https://cdn.rawgit.com/jashkenas/backbone/1.0.0/index.html) |
-[Source](https://github.com/jashkenas/backbone)
+[Source](https://github.com/jashkenas/backbone/tree/699fe3271262043bb137bae97bd0003d6d193f27)
 
 Backbone.js gives structure to web applications by providing models with
 key-value binding and custom events, collections with a rich API of enumerable
