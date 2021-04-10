@@ -1,8 +1,9 @@
 - [ES6+ Features](#es6-features)
   - [Variable Declarations](#variable-declarations)
-    - [Example](#example)
-  - [`console` Object](#console-object)
-    - [Example](#example-1)
+  - [Console Object](#console-object)
+  - [BigInt Object](#bigont-object)
+  - [JSON Object](#json-object)
+  - [Limitations](#json-object)
 - [Libraries](#libraries)
   - [jQuery](#jquery)
   - [Underscore](#underscore)
@@ -32,7 +33,7 @@ let x = 0;
 const foo = 'bar';
 ```
 
-### `console` Object
+### Console Object
 [Documentation](https://developer.mozilla.org/en-US/docs/Web/API/console)
 
 A more powerful alternative to the `println` function. The `console` object provides access to the browser's debugging console.
@@ -72,6 +73,34 @@ offers
 [Chrome DevTools](https://developers.google.com/web/tools/chrome-devtools/?utm_source=devtools),
 and Firefox has its [Developer Tools](https://developer.mozilla.org/en-US/docs/Tools).
 
+### BigInt Object
+[Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+
+A solution for working with large numbers. The `MAX_SAFE_INTEGER` in JavaScript is `2 ^ 53 - 1`, after which the results are inconsistent or wrong.
+
+#### Example
+To add two large integers:
+```js
+let a = BigInt('31415926535897932384626433832795');
+let b = BigInt('27182818284590452353602874713526');
+
+console.log(a + b);
+// expected output: 58598744820488384738229308546321n
+```
+
+### JSON Object
+[Documentation](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON)
+
+A convinient solution when working with transfering data into and out of Khan Academy, specifically the [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) and [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) methods.
+
+### Limitations
+Khan Academy still has restrictions on new features. The following is an incomplete list of some of these features:
+
+ - [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+ - [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+ - [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
+ - [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (see [`printf()`](https://bhavjitchauhan.github.io/Essentials/global.html#printf))
+
 ## Libraries
 The following libraries are dependencies for the Khan Academy website, there
 are no additional wait times or boilerplate code to use them.
@@ -101,5 +130,5 @@ functional programming helpers without extending any built-in objects.
 
 Backbone.js gives structure to web applications by providing models with
 key-value binding and custom events, collections with a rich API of enumerable
-functions, views with declarative event handling, and connects it all to your
+functions views with declarative event handling and connects it all to your
 existing API over a RESTful JSON interface.
