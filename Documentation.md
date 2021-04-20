@@ -44,9 +44,6 @@
 <dt><a href="#restart">restart()</a></dt>
 <dd><p>Alias for <code>Program.restart()</code></p>
 </dd>
-<dt><a href="#showGraphics">showGraphics(x, y, width, height, fn, [renderer])</a></dt>
-<dd><p>Shows image of graphics created with <code>createGraphics</code>.</p>
-</dd>
 <dt><a href="#attempt">attempt(fn, ...args)</a></dt>
 <dd><p>Attempts to invoke a function with the provided arguments, returning either
 the result or an error.</p>
@@ -71,11 +68,11 @@ function</p>
 <dt><a href="#getColonTime">getColonTime()</a> ⇒ <code>string</code></dt>
 <dd><p>Returns a string of the form <code>HH:MM:SS</code>.</p>
 </dd>
-<dt><a href="#inherit">inherit(subClass, superClass)</a></dt>
-<dd><p>Efficiently inherits properties from the parent class to the child class.</p>
-</dd>
 <dt><a href="#isFont">isFont(obj)</a></dt>
 <dd><p>Checks if object is a Khan Academy font object.</p>
+</dd>
+<dt><a href="#inherit">inherit(subClass, superClass)</a></dt>
+<dd><p>Efficiently inherits properties from the parent class to the child class.</p>
 </dd>
 <dt><a href="#isImage">isImage(obj)</a></dt>
 <dd><p>Checks if object is a Khan Academy image object.</p>
@@ -103,6 +100,9 @@ This can be can bypassed using the <a href="#clean">clean</a> function.</p>
 <a href="http://processingjs.org/reference/pushMatrix_/">pushMatrix</a> and
 <a href="http://processingjs.org/reference/pushStyle_/">pushStyle</a>.</p>
 </dd>
+<dt><a href="#showGraphics">showGraphics(x, y, width, height, fn, [renderer])</a></dt>
+<dd><p>Shows image of graphics created with <code>createGraphics</code>.</p>
+</dd>
 <dt><a href="#randomInt">randomInt([min], max)</a> ⇒ <code>number</code></dt>
 <dd><p>Generates a random integer in a given range.</p>
 </dd>
@@ -120,12 +120,16 @@ console.</p>
     * [~RED](#module_Color..RED)
     * [~GREEN](#module_Color..GREEN)
     * [~BLUE](#module_Color..BLUE)
-    * [~circularGradient(x, y, width, height, startColor, endColor, [angle], [step])](#module_Color..circularGradient)
+    * [~linearGradientBackground(startColor, endColor, [direction], [step])](#module_Color..linearGradientBackground)
+    * [~radialGradientBackground(startColor, endColor, [step])](#module_Color..radialGradientBackground)
+    * [~angularGradientBackground(startColor, endColor, [angle], [step])](#module_Color..angularGradientBackground)
+    * [~circularGradientBackground(startColor, endColor, [angle], [step])](#module_Color..circularGradientBackground)
     * [~angularGradient(x, y, width, height, startColor, endColor, [angle], [step])](#module_Color..angularGradient)
+    * [~circularGradient(x, y, width, height, startColor, endColor, [angle], [step])](#module_Color..circularGradient)
     * [~hexToRGB(hex)](#module_Color..hexToRGB) ⇒ <code>color</code>
     * [~HSBToRGB(x, [s], [v])](#module_Color..HSBToRGB) ⇒ <code>string</code>
-    * [~radialGradient(x, y, width, height, startColor, endColor, [step])](#module_Color..radialGradient)
     * [~linearGradient(x, y, width, height, startColor, endColor, [direction], [step])](#module_Color..linearGradient)
+    * [~radialGradient(x, y, width, height, startColor, endColor, [step])](#module_Color..radialGradient)
     * [~RGBToHex(x, [g], [b])](#module_Color..RGBToHex) ⇒ <code>string</code>
     * [~RGBToHSB(x, [g], [b])](#module_Color..RGBToHSB) ⇒ <code>string</code>
     * [~toHSB(x, [g], [b])](#module_Color..toHSB) ⇒ <code>color</code> \| <code>array</code>
@@ -191,44 +195,85 @@ let c = color(BLUE, 50);
 fill(c);
 square(25, 25, 25);
 ```
-<a name="module_Color..circularGradient"></a>
+<a name="module_Color..linearGradientBackground"></a>
 
-### Color~circularGradient(x, y, width, height, startColor, endColor, [angle], [step])
+### Color~linearGradientBackground(startColor, endColor, [direction], [step])
+For a step size greater than 1, the function draws rectangles of width
+`step`. Using a step size greater than 1 is faster for all but diagonal
+gradients. It is highly advised to store drawn gradients in images using the
+`get` function for use in a draw loop.
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Summary**: Alias for `linearGradient` that draws a linear gradient from `startColor` to
+`endColor` in the form of a rectangle filling the entire canvas.  
+**See**: [linearGradient](linearGradient)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| startColor | <code>color</code> |  | starting color |
+| endColor | <code>color</code> |  | ending color |
+| [direction] | <code>LEFT</code> \| <code>RIGHT</code> \| <code>TOP</code> \| <code>UP</code> \| <code>BOTTOM</code> \| <code>DOWN</code> \| <code>TOP\_LEFT</code> \| <code>TOP\_RIGHT</code> \| <code>BOTTOM\_RIGHT</code> \| <code>BOTTOM\_LEFT</code> | <code>RIGHT</code> | direction of gradient |
+| [step] | <code>number</code> | <code>5</code> | step size |
+
+<a name="module_Color..radialGradientBackground"></a>
+
+### Color~radialGradientBackground(startColor, endColor, [step])
+For a step size greater than 1, the function draws ellipses of width `step`.
+Using a step size greater than 1 is faster. It is highly advised to store
+drawn gradients in images using the `get` function for use in a draw loop.
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Summary**: Alias for `radialGradient` that draws a radial gradient from `startColor` to
+`endColor` in the form of an ellipse filling the entire canvas.  
+**See**: [radialGradient](radialGradient)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| startColor | <code>color</code> |  | starting color |
+| endColor | <code>color</code> |  | ending color |
+| [step] | <code>number</code> | <code>5</code> | step size |
+
+<a name="module_Color..angularGradientBackground"></a>
+
+### Color~angularGradientBackground(startColor, endColor, [angle], [step])
 For a step size greater than 1, the function draws triangles of base `step`.
 Using a step size greater than 1 is faster. It is highly advised to store
 drawn gradients in images using the `get` function for use in a draw loop.
 Use the `smooth` function to prevent jagged edges.
 
 **Kind**: inner method of [<code>Color</code>](#module_Color)  
-**Summary**: Draws an circular gradient from `startColor` to `endColor` in the form of an
-ellipse.  
+**Summary**: Alias for `angularGradient` that draws an angular gradient from `startColor`
+to `endColor` in the form of an ellipse filling the entire canvas.  
+**See**: [angularGradient](angularGradient)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| x | <code>number</code> |  | x-coordinate of the top-left corner the gradient |
-| y | <code>number</code> |  | y-coordinate of the top-left corner the gradient |
-| width | <code>number</code> |  | width of the gradient |
-| height | <code>number</code> |  | height of the gradient |
 | startColor | <code>color</code> |  | starting color |
 | endColor | <code>color</code> |  | ending color |
 | [angle] | <code>number</code> | <code>0</code> | start angle of the gradient in degrees |
 | [step] | <code>number</code> | <code>5</code> | step size |
 
-**Example**  
-```js
-circularGradient(25, 25, 100, 100, RED, YELLOW);
-// expected outcome: circular gradient from red to yellow
-```
-**Example**  
-```js
-circularGradient(150, 25, 100, 100, PURPLE, PINK, 90);
-// expected outcome: circular gradient from purple to pink rotated 90 degrees
-```
-**Example**  
-```js
-circularGradient(275, 25, 100, 100, GREEN, LIGHTBLUE, 0, 25);
-// expected outcome: circular gradient from green to light blue in strips of thickness 25
-```
+<a name="module_Color..circularGradientBackground"></a>
+
+### Color~circularGradientBackground(startColor, endColor, [angle], [step])
+For a step size greater than 1, the function draws triangles of base `step`.
+Using a step size greater than 1 is faster. It is highly advised to store
+drawn gradients in images using the `get` function for use in a draw loop.
+Use the `smooth` function to prevent jagged edges.
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Summary**: Alias for `circularGradient` that draws an circular gradient from
+`startColor` to `endColor` in the form of an ellipse filling the entire
+canvas.  
+**See**: [circularGradient](circularGradient)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| startColor | <code>color</code> |  | starting color |
+| endColor | <code>color</code> |  | ending color |
+| [angle] | <code>number</code> | <code>0</code> | start angle of the gradient in degrees |
+| [step] | <code>number</code> | <code>5</code> | step size |
+
 <a name="module_Color..angularGradient"></a>
 
 ### Color~angularGradient(x, y, width, height, startColor, endColor, [angle], [step])
@@ -266,6 +311,44 @@ angularGradient(150, 25, 100, 100, PURPLE, PINK, 90);
 ```js
 angularGradient(275, 25, 100, 100, GREEN, LIGHTBLUE, 0, 25);
 // expected outcome: angular gradient from green to light blue in strips of thickness 25
+```
+<a name="module_Color..circularGradient"></a>
+
+### Color~circularGradient(x, y, width, height, startColor, endColor, [angle], [step])
+For a step size greater than 1, the function draws triangles of base `step`.
+Using a step size greater than 1 is faster. It is highly advised to store
+drawn gradients in images using the `get` function for use in a draw loop.
+Use the `smooth` function to prevent jagged edges.
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Summary**: Draws an circular gradient from `startColor` to `endColor` in the form of an
+ellipse.  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of the top-left corner the gradient |
+| y | <code>number</code> |  | y-coordinate of the top-left corner the gradient |
+| width | <code>number</code> |  | width of the gradient |
+| height | <code>number</code> |  | height of the gradient |
+| startColor | <code>color</code> |  | starting color |
+| endColor | <code>color</code> |  | ending color |
+| [angle] | <code>number</code> | <code>0</code> | start angle of the gradient in degrees |
+| [step] | <code>number</code> | <code>5</code> | step size |
+
+**Example**  
+```js
+circularGradient(25, 25, 100, 100, RED, YELLOW);
+// expected outcome: circular gradient from red to yellow
+```
+**Example**  
+```js
+circularGradient(150, 25, 100, 100, PURPLE, PINK, 90);
+// expected outcome: circular gradient from purple to pink rotated 90 degrees
+```
+**Example**  
+```js
+circularGradient(275, 25, 100, 100, GREEN, LIGHTBLUE, 0, 25);
+// expected outcome: circular gradient from green to light blue in strips of thickness 25
 ```
 <a name="module_Color..hexToRGB"></a>
 
@@ -309,37 +392,6 @@ println(c);
 background(c);
 // expected outcome: green background
 ```
-<a name="module_Color..radialGradient"></a>
-
-### Color~radialGradient(x, y, width, height, startColor, endColor, [step])
-For a step size greater than 1, the function draws ellipses of width `step`.
-Using a step size greater than 1 is faster. It is highly advised to store
-drawn gradients in images using the `get` function for use in a draw loop.
-
-**Kind**: inner method of [<code>Color</code>](#module_Color)  
-**Summary**: Draws a radial gradient from `startColor` to `endColor` in the form of an
-ellipse.  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| x | <code>number</code> |  | x-coordinate of center of the gradient |
-| y | <code>number</code> |  | y-coordinate of center the gradient |
-| width | <code>number</code> |  | width of the gradient |
-| height | <code>number</code> |  | height of the gradient |
-| startColor | <code>color</code> |  | starting color |
-| endColor | <code>color</code> |  | ending color |
-| [step] | <code>number</code> | <code>5</code> | step size |
-
-**Example**  
-```js
-radialGradient(100, 100, 100, 100, RED, YELLOW);
-// expected outcome: radial gradient from red to yellow
-```
-**Example**  
-```js
-radialGradient(250, 100, 100, 100, PURPLE, PINK, 10);
-// expected outcome: radial gradient from purple to pink with step size 10
-```
 <a name="module_Color..linearGradient"></a>
 
 ### Color~linearGradient(x, y, width, height, startColor, endColor, [direction], [step])
@@ -376,6 +428,37 @@ linearGradient(150, 25, 100, 100, PURPLE, PINK, TOP_RIGHT);
 ```js
 linearGradient(275, 25, 100, 100, GREEN, LIGHTBLUE, BOTTOM_RIGHT, 10);
 // expected outcome: linear gradient from top-left to bottom-right; green to light blue in strips of thickness 10
+```
+<a name="module_Color..radialGradient"></a>
+
+### Color~radialGradient(x, y, width, height, startColor, endColor, [step])
+For a step size greater than 1, the function draws ellipses of width `step`.
+Using a step size greater than 1 is faster. It is highly advised to store
+drawn gradients in images using the `get` function for use in a draw loop.
+
+**Kind**: inner method of [<code>Color</code>](#module_Color)  
+**Summary**: Draws a radial gradient from `startColor` to `endColor` in the form of an
+ellipse.  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of center of the gradient |
+| y | <code>number</code> |  | y-coordinate of center the gradient |
+| width | <code>number</code> |  | width of the gradient |
+| height | <code>number</code> |  | height of the gradient |
+| startColor | <code>color</code> |  | starting color |
+| endColor | <code>color</code> |  | ending color |
+| [step] | <code>number</code> | <code>5</code> | step size |
+
+**Example**  
+```js
+radialGradient(100, 100, 100, 100, RED, YELLOW);
+// expected outcome: radial gradient from red to yellow
+```
+**Example**  
+```js
+radialGradient(250, 100, 100, 100, PURPLE, PINK, 10);
+// expected outcome: radial gradient from purple to pink with step size 10
 ```
 <a name="module_Color..RGBToHex"></a>
 
@@ -490,23 +573,58 @@ println(toRGB(-1))
 ## Text
 
 * [Text](#module_Text)
-    * [~font(name, [size], ...properties)](#module_Text..font) ⇒ <code>font</code>
     * [~fastGradientText(string, x, y, startColor, endColor)](#module_Text..fastGradientText)
+    * [~font(name, [size], ...properties)](#module_Text..font) ⇒ <code>font</code>
+    * [~format(str)](#module_Text..format) ⇒ <code>string</code>
     * [~formatDuration(ms)](#module_Text..formatDuration) ⇒ <code>string</code>
     * [~highlightText(string, x, y, [highlightColor])](#module_Text..highlightText)
     * [~lightOrDarkText(backgroundColor)](#module_Text..lightOrDarkText) ⇒ <code>number</code>
     * [~multicoloredText(string, x, y)](#module_Text..multicoloredText)
-    * [~ordinalSuffix(n)](#module_Text..ordinalSuffix) ⇒ <code>string</code>
+    * [~obfuscate(str)](#module_Text..obfuscate) ⇒ <code>string</code>
     * [~outlineText(string, x, y, [outlineColor])](#module_Text..outlineText)
+    * [~ordinalSuffix(n)](#module_Text..ordinalSuffix) ⇒ <code>string</code>
     * [~pluralize(value, word, [plural])](#module_Text..pluralize)
+    * [~removeNonASCII(str)](#module_Text..removeNonASCII) ⇒ <code>string</code>
+    * [~toCamelCase(str)](#module_Text..toCamelCase) ⇒ <code>string</code>
+    * [~toKebabCase(str)](#module_Text..toKebabCase) ⇒ <code>string</code>
+    * [~toSnakeCase(str)](#module_Text..toSnakeCase) ⇒ <code>string</code>
+    * [~toTitleCase(str)](#module_Text..toTitleCase) ⇒ <code>string</code>
     * [~underlineText(string, x, y, [underlineColor], [underlineWeight])](#module_Text..underlineText)
     * [~wordWrap(str, max, [br])](#module_Text..wordWrap)
 
+<a name="module_Text..fastGradientText"></a>
+
+### Text~fastGradientText(string, x, y, startColor, endColor)
+Fast gradient by filling each character with a different color as opposed to
+masking the text with the gradient.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**See**: [font](font)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| string | <code>string</code> |  |
+| x | <code>number</code> | x-coordinate of text |
+| y | <code>number</code> | y-coordinate of text |
+| startColor | <code>color</code> | starting color |
+| endColor | <code>color</code> | ending color |
+
+**Example**  
+```js
+font('sans-serif', 25);
+fastGradientText('Hello World', 10, textAscent() * 2, RED, YELLOW);
+// expected outcome: 'Hello World' with gradient fill from red to yellow
+```
+**Example**  
+```js
+font('sans-serif', 25, 'bold');
+fastGradientText('Hello\nWorld', 10, textAscent() * 4, PURPLE, PINK);
+// expected outcome: 'Hello World', bold, with gradient fill from purple to pink in two lines
+```
 <a name="module_Text..font"></a>
 
 ### Text~font(name, [size], ...properties) ⇒ <code>font</code>
-Sets font, size and other [CSS font
-properties](https://developer.mozilla.org/en-US/docs/Web/CSS/font).
+Sets font, size and other [CSS font properties](https://developer.mozilla.org/en-US/docs/Web/CSS/font).
 
 **Kind**: inner method of [<code>Text</code>](#module_Text)  
 **Returns**: <code>font</code> - Created font  
@@ -559,34 +677,28 @@ font(f, '-bold');
 text('Hello World', 100, 200);
 // expected outcome: 'Hello World' in italic Arial font
 ```
-<a name="module_Text..fastGradientText"></a>
+<a name="module_Text..format"></a>
 
-### Text~fastGradientText(string, x, y, startColor, endColor)
-Fast gradient by filling each character with a different color as opposed to
-masking the text with the gradient.
+### Text~format(str) ⇒ <code>string</code>
+Formats string similar to [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+in ES6
 
 **Kind**: inner method of [<code>Text</code>](#module_Text)  
-**See**: font  
+**Returns**: <code>string</code> - formatted string  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| string | <code>string</code> |  |
-| x | <code>number</code> | x-coordinate of text |
-| y | <code>number</code> | y-coordinate of text |
-| startColor | <code>color</code> | starting color |
-| endColor | <code>color</code> | ending color |
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
 
 **Example**  
 ```js
-font('sans-serif', 25);
-fastGradientText('Hello World', 10, textAscent() * 2, RED, YELLOW);
-// expected outcome: 'Hello World' with gradient fill from red to yellow
+println(format('PI is ${Math.PI.toFixed(2)}'))
+// expected output: PI is 3.14
 ```
 **Example**  
 ```js
-font('sans-serif', 25, 'bold');
-fastGradientText('Hello\nWorld', 10, textAscent() * 4, PURPLE, PINK);
-// expected outcome: 'Hello World', bold, with gradient fill from purple to pink in two lines
+println(format('${millis()}ms elapsed'));
+// expected outcome: value of millis() + 'ms elapsed'
 ```
 <a name="module_Text..formatDuration"></a>
 
@@ -682,24 +794,32 @@ let str = 'Multi-[255,0,0]Colored\n[0,255,0]Text';
 fill(BLUE);
 multicoloredText(str, 25, 25);
 ```
-<a name="module_Text..ordinalSuffix"></a>
+<a name="module_Text..obfuscate"></a>
 
-### Text~ordinalSuffix(n) ⇒ <code>string</code>
-Takes a number and returns it as a string with the correct ordinal indicator
-suffix.
+### Text~obfuscate(str) ⇒ <code>string</code>
+Obfuscate strings as hexadecimal and unicode escape characters.
 
 **Kind**: inner method of [<code>Text</code>](#module_Text)  
-**Returns**: <code>string</code> - Number with ordinal suffix.  
-**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
+**Returns**: <code>string</code> - obfuscated string  
+**Link**: https://www.khanacademy.org/cs/-/4812748875104256  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| n | <code>number</code> \| <code>string</code> | Number |
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
 
 **Example**  
 ```js
-println(ordinalSuffix(123));
-// expected output: '123rd'
+let str = 'Hello World';
+let obfuscated = obfuscate(str);
+println(obfuscated);
+// expected output: \x48\x65\x6c\x6c\x6f\x20\x57\x6f\x72\x6c\x64
+println('\x48\x65\x6c\x6c\x6f\x20\x57\x6f\x72\x6c\x64');
+// expected output: Hello World
+```
+**Example**  
+```js
+println(str.obfuscate());
+// expected output: \x48\x65\x6c\x6c\x6f\x20\x57\x6f\x72\x6c\x64 
 ```
 <a name="module_Text..outlineText"></a>
 
@@ -726,6 +846,25 @@ let str = 'Outlined\nText';
 fill(BLACK);
 outlineText(str, 25, 25, ORANGE);
 ```
+<a name="module_Text..ordinalSuffix"></a>
+
+### Text~ordinalSuffix(n) ⇒ <code>string</code>
+Takes a number and returns it as a string with the correct ordinal indicator
+suffix.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - Number with ordinal suffix.  
+**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| n | <code>number</code> \| <code>string</code> | Number |
+
+**Example**  
+```js
+println(ordinalSuffix(123));
+// expected output: '123rd'
+```
 <a name="module_Text..pluralize"></a>
 
 ### Text~pluralize(value, word, [plural])
@@ -734,7 +873,7 @@ using an optional dictionary if supplied.
 
 **Kind**: inner method of [<code>Text</code>](#module_Text)  
 **Link**: https://www.30secondsofcode.org/js/s/pluralize  
-**See**: printf  
+**See**: [printf](#printf)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -760,6 +899,168 @@ printApples();
 let people = 2;
 printf('% %.', people, pluralize(people, 'person', 'people'));
 // expected output: '2 people.'
+```
+<a name="module_Text..removeNonASCII"></a>
+
+### Text~removeNonASCII(str) ⇒ <code>string</code>
+Removes non-ACII characters from string.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - formatted string  
+**Link**: https://www.30secondsofcode.org/js/s/remove-non-ascii  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+let str = 'Hello 😀';
+let strippedStr = removeNonASCII(str);
+println(strippedStr)
+// expected output: 'Hello '
+```
+**Example**  
+```js
+println(str.removeNonASCII());
+// expected output: 'Hello '
+```
+<a name="module_Text..toCamelCase"></a>
+
+### Text~toCamelCase(str) ⇒ <code>string</code>
+Converts string to [camel case](https://github.com/bhavjitChauhan/Essentials/wiki/Text-Cases).
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - string in camel case  
+**Link**: https://www.30secondsofcode.org/js/s/to-camel-case  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+println(toCamelCase('normal text'));
+// expected output: 'normalText'
+```
+**Example**  
+```js
+println(toCamelCase('kebab-case'));
+// expected output: 'kebabCase'
+```
+**Example**  
+```js
+println(toCamelCase('snake_case'));
+// expected output: 'snakeCase'
+```
+**Example**  
+```js
+println('normal text'.toCamelCase());
+// expected output: 'normalText'
+```
+<a name="module_Text..toKebabCase"></a>
+
+### Text~toKebabCase(str) ⇒ <code>string</code>
+Converts string to [kebab case](https://github.com/bhavjitChauhan/Essentials/wiki/Text-Cases).
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - string in kebab case  
+**Link**: https://www.30secondsofcode.org/js/s/to-kebab-case  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+println(toKebabCase('normal text'));
+// expected output: 'normal-text'
+```
+**Example**  
+```js
+println(toKebabCase('camelCase'));
+// expected output: 'camel-case'
+```
+**Example**  
+```js
+println(toKebabCase('snake_case'));
+// expected output: 'snake-case'
+```
+**Example**  
+```js
+println('normal text'.toKebabCase());
+// expected output: 'normal-text'
+```
+<a name="module_Text..toSnakeCase"></a>
+
+### Text~toSnakeCase(str) ⇒ <code>string</code>
+Converts string to [snake case](https://github.com/bhavjitChauhan/Essentials/wiki/Text-Cases).
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - string in snake case  
+**Link**: https://www.30secondsofcode.org/js/s/to-snake-case  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+println(toSnakeCase('normal text'));
+// expected output: 'normal_text'
+```
+**Example**  
+```js
+println(toSnakeCase('camelCase'));
+// expected output: 'camel_case'
+```
+**Example**  
+```js
+println(toSnakeCase('kebab-case'));
+// expected output: 'kebab_case'
+```
+**Example**  
+```js
+println('normal text'.toSnakeCase());
+// expected output: 'normal_text'
+```
+<a name="module_Text..toTitleCase"></a>
+
+### Text~toTitleCase(str) ⇒ <code>string</code>
+Converts string to [title case](https://github.com/bhavjitChauhan/Essentials/wiki/Text-Cases).
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - string in title case  
+**Link**: https://www.30secondsofcode.org/js/s/to-title-case  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+println(toTitleCase('normal text'));
+// expected output: 'Normal Text'
+```
+**Example**  
+```js
+println(toTitleCase('camelCase'));
+// expected output: 'Camel Case'
+```
+**Example**  
+```js
+println(toTitleCase('kebab-case'));
+// expected output: 'Kebab Case'
+```
+**Example**  
+```js
+println(toTitleCase('snake_case'));
+// expected output: 'Snake Case'
+```
+**Example**  
+```js
+println('normal text'.toTitleCase());
+// expected output: 'Normal Text'
 ```
 <a name="module_Text..underlineText"></a>
 
@@ -824,18 +1125,20 @@ println(customWrappedStr);
     * [~blurRect(x, y, width, height, size)](#module_Shape..blurRect)
     * [~circle(x, y, radius)](#module_Shape..circle)
     * [~cylinder(x, y, width, height)](#module_Shape..cylinder)
+    * [~dashedEdge(x, y, length, [angle], [dashLength], [spacing], [endDash], [endPoint])](#module_Shape..dashedEdge)
     * [~dashedLine(x1, y1, x2, y2, [dashLength], [spacing], [endDash], [endPoint])](#module_Shape..dashedLine)
     * [~donut(x, y, majorDiameter, minorDiameter)](#module_Shape..donut)
+    * [~dottedEdge(x, y, length, [angle], [spacing], [endPoint])](#module_Shape..dottedEdge)
     * [~dottedLine(x1, y1, x2, y2, [spacing], [endPoint])](#module_Shape..dottedLine)
     * [~drawShape(fn, [close], [mode])](#module_Shape..drawShape)
-    * [~edge(x, y, length, angle)](#module_Shape..edge)
+    * [~edge(x, y, length, [angle])](#module_Shape..edge)
     * [~heart(x, y, radius)](#module_Shape..heart)
     * [~parallelogram(ax, ay, bx, by, cx, cy)](#module_Shape..parallelogram)
     * [~polygon(x, y, sides, radius, [rotation])](#module_Shape..polygon)
     * [~rectangle(x, y, width, height, [tl], [tr], [br], [bl])](#module_Shape..rectangle)
     * [~rhombus(ax, ay, bx, by, cx, cy)](#module_Shape..rhombus)
-    * [~star(x, y, externalRadius, [spikes], [rotation])](#module_Shape..star)
     * [~square(x, y, side, [tl], [tr], [br], [bl])](#module_Shape..square)
+    * [~star(x, y, externalRadius, [spikes], [rotation])](#module_Shape..star)
     * [~trapezoid(x, y, height, topBase, bottomBase)](#module_Shape..trapezoid)
 
 <a name="module_Shape..blurRect"></a>
@@ -885,6 +1188,58 @@ Draws a 2D cylinder.
 ```js
 cylinder(100, 100, 100, 50);
 ```
+<a name="module_Shape..dashedEdge"></a>
+
+### Shape~dashedEdge(x, y, length, [angle], [dashLength], [spacing], [endDash], [endPoint])
+If `endDash` is true, a dash will be drawn of smaller length than defined by
+`dashLength` to finish the line. If `endPoint` is true, a point will be drawn
+at the end point. Use the `smooth` function to prevent jagged dashes.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+**Summary**: Draws a dashed line of a given length and at a given angle.  
+**See**
+
+- [dottedEdge](dottedEdge)
+- [edge](edge)
+
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of the start point |
+| y | <code>number</code> |  | y-coordinate of the start point |
+| length | <code>number</code> |  | length of line |
+| [angle] | <code>number</code> | <code>0</code> | angle of line |
+| [dashLength] | <code>number</code> | <code>10</code> | length of dash |
+| [spacing] | <code>number</code> | <code>10</code> | spacing between points |
+| [endDash] | <code>boolean</code> | <code>true</code> | draw dash at end |
+| [endPoint] | <code>boolean</code> | <code>true</code> | draw point at end point |
+
+**Example**  
+```js
+strokeWeight(3);
+dashedEdge(50, 50, 300, 0);
+// expected outcome: straight dashed edge
+```
+**Example**  
+```js
+dashedEdge(50, 75, 300, 0, 5, 10);
+// expected outcome: straight dashed edge with a dash length of 5 and spacing of 10
+```
+**Example**  
+```js
+dashedEdge(50, 100, 300, 0, 5, 10, false, false);
+// expected outcome: straight dashed edge and no end point
+```
+**Example**  
+```js
+dashedEdge(50, 125, 302.5, 0, 10, 5);
+// expected outcome: straight dashed edge and an end dash
+```
+**Example**  
+```js
+dashedEdge(50, 150, 302.5, 0, 10, 5, false);
+// expected outcome: straight dashed edge and no end dash
+```
 <a name="module_Shape..dashedLine"></a>
 
 ### Shape~dashedLine(x1, y1, x2, y2, [dashLength], [spacing], [endDash], [endPoint])
@@ -894,7 +1249,7 @@ at (x2, y2). Use the `smooth` function to prevent jagged dashes.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Summary**: Draws a dashed line.  
-**See**: dottedLine  
+**See**: [dottedLine](dottedLine)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -952,6 +1307,45 @@ Draws a donut.
 ```js
 donut(100, 100, 100, 50);
 ```
+<a name="module_Shape..dottedEdge"></a>
+
+### Shape~dottedEdge(x, y, length, [angle], [spacing], [endPoint])
+If `endPoint` is true, a point will be drawn at the end point. Use the `smooth`
+function to prevent jagged points.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+**Summary**: Draws a dotted line of a given length and at a given angle.  
+**See**
+
+- [dashedEdge](dashedEdge)
+- [edge](edge)
+
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of the start point |
+| y | <code>number</code> |  | y-coordinate of the start point |
+| length | <code>number</code> |  | length of line |
+| [angle] | <code>number</code> | <code>0</code> | angle of line |
+| [spacing] | <code>number</code> | <code>10</code> | gap between points |
+| [endPoint] | <code>boolean</code> | <code>true</code> | draw point at end point |
+
+**Example**  
+```js
+strokeWeight(4);
+dottedEdge(50, 50, 300, 0);
+// expected outcome: straight dotted edge
+```
+**Example**  
+```js
+dottedEdge(50, 75, 300, 0, 14);
+// expected outcome: straight dotted edge with spacing of 14
+```
+**Example**  
+```js
+dottedEdge(50, 100, 300, 0, 14, false);
+// expected outcome: straight dotted edge with spacing of 14 and no end point
+```
 <a name="module_Shape..dottedLine"></a>
 
 ### Shape~dottedLine(x1, y1, x2, y2, [spacing], [endPoint])
@@ -960,7 +1354,7 @@ function to prevent jagged points.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Summary**: Draws a dotted line.  
-**See**: dashedLine  
+**See**: [dashedLine](dashedLine)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1023,17 +1417,17 @@ drawShape(function() {
 ```
 <a name="module_Shape..edge"></a>
 
-### Shape~edge(x, y, length, angle)
+### Shape~edge(x, y, length, [angle])
 Draws a line of a given length and at a given angle.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| x | <code>number</code> | x-coordinate of start point |
-| y | <code>number</code> | y-coordinate of start point |
-| length | <code>number</code> | length of line |
-| angle | <code>number</code> | rotation of line |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of start point |
+| y | <code>number</code> |  | y-coordinate of start point |
+| length | <code>number</code> |  | length of line |
+| [angle] | <code>number</code> | <code>0</code> | rotation of line |
 
 **Example**  
 ```js
@@ -1077,7 +1471,7 @@ Draws a parallelogram.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Link**: https://www.khanacademy.org/cs/-/4747962019348480  
-**See**: rhombus  
+**See**: [rhombus](rhombus)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1132,7 +1526,7 @@ are provided each corner will be set to it's corresponding parameter.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Summary**: Alias for `rect` with smart radius parameter defaults.  
-**See**: square  
+**See**: [square](square)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1177,7 +1571,7 @@ Draws a rhombus.
 
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Link**: https://khanacademy.org/cs/-/4747962019348480  
-**See**: parallelogram  
+**See**: [parallelogram](parallelogram)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1192,30 +1586,6 @@ Draws a rhombus.
 ```js
 rhombus(50, 100, 100, 50, 100, 100);
 ```
-<a name="module_Shape..star"></a>
-
-### Shape~star(x, y, externalRadius, [spikes], [rotation])
-Draws a star with _n_ spikes.
-
-**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
-**Link**: https://www.khanacademy.org/cs/-/1171581918  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| x | <code>number</code> |  | x-coordinate of star |
-| y | <code>number</code> |  | y-coordinate of star |
-| externalRadius | <code>number</code> |  | External radius |
-| [spikes] | <code>number</code> | <code>5</code> | Number of spikes |
-| [rotation] | <code>number</code> | <code>0</code> | Rotation of star in degrees or radians |
-
-**Example**  
-```js
-star(100, 100, 50);
-```
-**Example**  
-```js
-star(100, 100, 50, 7, 10);
-```
 <a name="module_Shape..square"></a>
 
 ### Shape~square(x, y, side, [tl], [tr], [br], [bl])
@@ -1229,7 +1599,7 @@ are provided each corner will be set to it's corresponding parameter.
 **Kind**: inner method of [<code>Shape</code>](#module_Shape)  
 **Summary**: Alias for `rect` with smart radius parameter defaults and one `side`
 parameter.  
-**See**: rectangle  
+**See**: [rectangle](rectangle)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1265,6 +1635,30 @@ square(50, 150, 50, 10, 10, 10);
 ```js
 square(150, 150, 50, 10, 10, 0, 10);
 // expected outcome: Square with radius 10 for all but bottom-right corner
+```
+<a name="module_Shape..star"></a>
+
+### Shape~star(x, y, externalRadius, [spikes], [rotation])
+Draws a star with _n_ spikes.
+
+**Kind**: inner method of [<code>Shape</code>](#module_Shape)  
+**Link**: https://www.khanacademy.org/cs/-/1171581918  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of star |
+| y | <code>number</code> |  | y-coordinate of star |
+| externalRadius | <code>number</code> |  | External radius |
+| [spikes] | <code>number</code> | <code>5</code> | Number of spikes |
+| [rotation] | <code>number</code> | <code>0</code> | Rotation of star in degrees or radians |
+
+**Example**  
+```js
+star(100, 100, 50);
+```
+**Example**  
+```js
+star(100, 100, 50, 7, 10);
 ```
 <a name="module_Shape..trapezoid"></a>
 
@@ -1361,31 +1755,6 @@ Element.init = noop;
 Alias for `Program.restart()`
 
 **Kind**: global function  
-<a name="showGraphics"></a>
-
-## showGraphics(x, y, width, height, fn, [renderer])
-Shows image of graphics created with `createGraphics`.
-
-**Kind**: global function  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| x | <code>number</code> |  | x-coordinate of image |
-| y | <code>number</code> |  | y-coordinate of image |
-| width | <code>number</code> |  | width of image |
-| height | <code>number</code> |  | height of image |
-| fn | <code>function</code> |  | draw code |
-| [renderer] | <code>P2D</code> \| <code>P3D</code> | <code>P2D</code> |  |
-
-**Example**  
-```js
-showGraphics(100, 100, 100, 100, function() {
-    this.background(0);
-    this.fill(RED);
-    this.rect(25, 25, 50, 50);
-});
-// expected outcome: red square embedded in black square
-```
 <a name="attempt"></a>
 
 ## attempt(fn, ...args)
@@ -1484,7 +1853,7 @@ function
 ```js
 const isEven = function(num) {
     return num % 2 === 0;
-}
+};
 const isOdd = complement(isEven);
 ```
 <a name="generateUUID"></a>
@@ -1506,6 +1875,30 @@ Returns a string of the form `HH:MM:SS`.
 ```js
 println(getColorTime());
 // expected outcome: Time in the form of `HH:MM:SS`
+```
+<a name="isFont"></a>
+
+## isFont(obj)
+Checks if object is a Khan Academy font object.
+
+**Kind**: global function  
+**See**: [font](font)  
+
+| Param | Type |
+| --- | --- |
+| obj | <code>Object</code> | 
+
+**Example**  
+```js
+let f = createFont('Arial');
+println(isFont(f));
+// expected output: true 
+```
+**Example**  
+```js
+let f = font('monospace');
+println(isFont(f));
+// expected output: true
 ```
 <a name="inherit"></a>
 
@@ -1538,30 +1931,6 @@ inherit(Button, Element);
 let b = new Button(100, 100, 150, 50);
 b.draw();
 // expected outcome: rectangle with arguments (100, 100, 150, 50)
-```
-<a name="isFont"></a>
-
-## isFont(obj)
-Checks if object is a Khan Academy font object.
-
-**Kind**: global function  
-**See**: font  
-
-| Param | Type |
-| --- | --- |
-| obj | <code>Object</code> | 
-
-**Example**  
-```js
-let f = createFont('Arial');
-println(isFont(f));
-// expected output: true 
-```
-**Example**  
-```js
-let f = font('monospace');
-println(isFont(f));
-// expected output: true
 ```
 <a name="isImage"></a>
 
@@ -1619,12 +1988,12 @@ This can be can bypassed using the [clean](#clean) function.
 
 **Example**  
 ```js
-let testees = {
+const testees = {
     'debug': debug,
     'console.log': console.log
 };
-let test = mostPerformant(Object.values(testees));
-console.log(Object.keys(testees)[test.winner] + ' performed faster.');
+const result = mostPerformant(Object.values(testees));
+console.log(Object.keys(testees)[test] + ' performed faster.');
 // possible output: 'console.log performed faster.'
 ```
 <a name="pop"></a>
@@ -1635,7 +2004,7 @@ Equivalent to using
 [popStyle](http://processingjs.org/reference/popStyle_/).
 
 **Kind**: global function  
-**See**: push  
+**See**: [push](#push)  
 **Example**  
 ```js
 push();
@@ -1677,7 +2046,7 @@ Equivalent to using
 [pushStyle](http://processingjs.org/reference/pushStyle_/).
 
 **Kind**: global function  
-**See**: pop  
+**See**: [pop](#pop)  
 **Example**  
 ```js
 push();
@@ -1687,6 +2056,31 @@ rect(10, 10, 15, 15);
 pop();
 // This rectangle will not display the stroke or rotation
 rect(10, 10, 15, 15);
+```
+<a name="showGraphics"></a>
+
+## showGraphics(x, y, width, height, fn, [renderer])
+Shows image of graphics created with `createGraphics`.
+
+**Kind**: global function  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| x | <code>number</code> |  | x-coordinate of image |
+| y | <code>number</code> |  | y-coordinate of image |
+| width | <code>number</code> |  | width of image |
+| height | <code>number</code> |  | height of image |
+| fn | <code>function</code> |  | draw code |
+| [renderer] | <code>P2D</code> \| <code>P3D</code> | <code>P2D</code> |  |
+
+**Example**  
+```js
+showGraphics(100, 100, 100, 100, function() {
+    this.background(BLACK);
+    this.fill(RED);
+    this.rect(25, 25, 50, 50);
+});
+// expected outcome: red square embedded in black square
 ```
 <a name="randomInt"></a>
 
