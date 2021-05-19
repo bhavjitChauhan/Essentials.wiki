@@ -24,12 +24,6 @@
 <dt><a href="#HALF_HEIGHT">HALF_HEIGHT</a></dt>
 <dd><p>Alias for <code>HEIGHT / 2</code>.</p>
 </dd>
-<dt><a href="#CANVAS">CANVAS</a></dt>
-<dd><p>Canvas jQuery selector.</p>
-</dd>
-<dt><a href="#CANVAS_LOG">CANVAS_LOG</a></dt>
-<dd><p>Canvas log jQuery selector.</p>
-</dd>
 </dl>
 
 ## Functions
@@ -61,6 +55,9 @@ resource-intensive code.</p>
 <a href="https://en.wikipedia.org/wiki/Negation">negation</a> of the given
 function</p>
 </dd>
+<dt><a href="#generateID">generateID([length])</a> ⇒ <code>string</code></dt>
+<dd><p>Generates an ID.</p>
+</dd>
 <dt><a href="#generateUUID">generateUUID()</a> ⇒ <code>string</code></dt>
 <dd><p>Generates a
 <a href="https://en.wikipedia.org/wiki/Universally_unique_identifier">UUID</a>.</p>
@@ -68,11 +65,15 @@ function</p>
 <dt><a href="#getColonTime">getColonTime()</a> ⇒ <code>string</code></dt>
 <dd><p>Returns a string of the form <code>HH:MM:SS</code>.</p>
 </dd>
-<dt><a href="#isFont">isFont(obj)</a></dt>
-<dd><p>Checks if object is a Khan Academy font object.</p>
-</dd>
 <dt><a href="#inherit">inherit(subClass, superClass)</a></dt>
 <dd><p>Efficiently inherits properties from the parent class to the child class.</p>
+</dd>
+<dt><a href="#isEmptyFunction">isEmptyFunction(fn)</a></dt>
+<dd><p>Checks if function is empty. Does not work for
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions">arrow function expressions</a>.</p>
+</dd>
+<dt><a href="#isFont">isFont(obj)</a></dt>
+<dd><p>Checks if object is a Khan Academy font object.</p>
 </dd>
 <dt><a href="#isImage">isImage(obj)</a></dt>
 <dd><p>Checks if object is a Khan Academy image object.</p>
@@ -100,11 +101,11 @@ This can be can bypassed using the <a href="#clean">clean</a> function.</p>
 <a href="http://processingjs.org/reference/pushMatrix_/">pushMatrix</a> and
 <a href="http://processingjs.org/reference/pushStyle_/">pushStyle</a>.</p>
 </dd>
-<dt><a href="#showGraphics">showGraphics(x, y, width, height, fn, [renderer])</a></dt>
-<dd><p>Shows image of graphics created with <code>createGraphics</code>.</p>
-</dd>
 <dt><a href="#randomInt">randomInt([min], max)</a> ⇒ <code>number</code></dt>
 <dd><p>Generates a random integer in a given range.</p>
+</dd>
+<dt><a href="#showGraphics">showGraphics(x, y, width, height, fn, [renderer])</a></dt>
+<dd><p>Shows image of graphics created with <code>createGraphics</code>.</p>
 </dd>
 <dt><a href="#timeTaken">timeTaken(callback, [id])</a></dt>
 <dd><p>Measures the time it takes for a function to execute and logs to browser
@@ -138,8 +139,7 @@ console.</p>
 <a name="module_Color..RED"></a>
 
 ### Color~RED
-Essentials includes the [CSS color
-names](w3schools.com/colors/colors_names.asp) in the format
+Essentials includes the [CSS color names](w3schools.com/colors/colors_names.asp) in the format
 `COLORNAME`.
 
 **Kind**: inner property of [<code>Color</code>](#module_Color)  
@@ -158,8 +158,7 @@ square(25, 25, 25);
 <a name="module_Color..GREEN"></a>
 
 ### Color~GREEN
-Essentials includes the [CSS color
-names](w3schools.com/colors/colors_names.asp) in the format
+Essentials includes the [CSS color names](w3schools.com/colors/colors_names.asp) in the format
 `COLORNAME`.
 
 **Kind**: inner property of [<code>Color</code>](#module_Color)  
@@ -178,8 +177,7 @@ square(25, 25, 25);
 <a name="module_Color..BLUE"></a>
 
 ### Color~BLUE
-Essentials includes the [CSS color
-names](w3schools.com/colors/colors_names.asp) in the format
+Essentials includes the [CSS color names](w3schools.com/colors/colors_names.asp) in the format
 `COLORNAME`.
 
 **Kind**: inner property of [<code>Color</code>](#module_Color)  
@@ -576,13 +574,13 @@ println(toRGB(-1))
     * [~fastGradientText(string, x, y, startColor, endColor)](#module_Text..fastGradientText)
     * [~font(name, [size], ...properties)](#module_Text..font) ⇒ <code>font</code>
     * [~format(str)](#module_Text..format) ⇒ <code>string</code>
-    * [~formatDuration(ms)](#module_Text..formatDuration) ⇒ <code>string</code>
     * [~highlightText(string, x, y, [highlightColor])](#module_Text..highlightText)
+    * [~formatDuration(ms)](#module_Text..formatDuration) ⇒ <code>string</code>
     * [~lightOrDarkText(backgroundColor)](#module_Text..lightOrDarkText) ⇒ <code>number</code>
     * [~multicoloredText(string, x, y)](#module_Text..multicoloredText)
     * [~obfuscate(str)](#module_Text..obfuscate) ⇒ <code>string</code>
-    * [~outlineText(string, x, y, [outlineColor])](#module_Text..outlineText)
     * [~ordinalSuffix(n)](#module_Text..ordinalSuffix) ⇒ <code>string</code>
+    * [~outlineText(string, x, y, [outlineColor])](#module_Text..outlineText)
     * [~pluralize(value, word, [plural])](#module_Text..pluralize)
     * [~removeNonASCII(str)](#module_Text..removeNonASCII) ⇒ <code>string</code>
     * [~toCamelCase(str)](#module_Text..toCamelCase) ⇒ <code>string</code>
@@ -700,25 +698,6 @@ println(format('PI is ${Math.PI.toFixed(2)}'))
 println(format('${millis()}ms elapsed'));
 // expected outcome: value of millis() + 'ms elapsed'
 ```
-<a name="module_Text..formatDuration"></a>
-
-### Text~formatDuration(ms) ⇒ <code>string</code>
-Converts milliseconds to a readable format of duration.
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-**Returns**: <code>string</code> - Readable format of duration.  
-**Link**: https://www.30secondsofcode.org/js/s/format-duration  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| ms | <code>number</code> | Duration in milliseconds |
-
-**Example**  
-```js
-let martianDay = 88775244;
-console.log(formatDuration(martianDay));
-// expected output: '1 day, 39 minutes, 35 seconds, 244 milliseconds'
-```
 <a name="module_Text..highlightText"></a>
 
 ### Text~highlightText(string, x, y, [highlightColor])
@@ -744,6 +723,25 @@ highlightText(str, 25, 25);
 let str = 'Highlighted\nText';
 fill(LIGHTGREEN);
 highlightText(str, 25, 25, BLACK);
+```
+<a name="module_Text..formatDuration"></a>
+
+### Text~formatDuration(ms) ⇒ <code>string</code>
+Converts milliseconds to a readable format of duration.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - Readable format of duration.  
+**Link**: https://www.30secondsofcode.org/js/s/format-duration  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ms | <code>number</code> | Duration in milliseconds |
+
+**Example**  
+```js
+let martianDay = 88775244;
+console.log(formatDuration(martianDay));
+// expected output: '1 day, 39 minutes, 35 seconds, 244 milliseconds'
 ```
 <a name="module_Text..lightOrDarkText"></a>
 
@@ -821,6 +819,25 @@ println('\x48\x65\x6c\x6c\x6f\x20\x57\x6f\x72\x6c\x64');
 println(str.obfuscate());
 // expected output: \x48\x65\x6c\x6c\x6f\x20\x57\x6f\x72\x6c\x64 
 ```
+<a name="module_Text..ordinalSuffix"></a>
+
+### Text~ordinalSuffix(n) ⇒ <code>string</code>
+Takes a number and returns it as a string with the correct ordinal indicator
+suffix.
+
+**Kind**: inner method of [<code>Text</code>](#module_Text)  
+**Returns**: <code>string</code> - Number with ordinal suffix.  
+**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| n | <code>number</code> \| <code>string</code> | Number |
+
+**Example**  
+```js
+println(ordinalSuffix(123));
+// expected output: '123rd'
+```
 <a name="module_Text..outlineText"></a>
 
 ### Text~outlineText(string, x, y, [outlineColor])
@@ -845,25 +862,6 @@ outlineText(str, 25, 25);
 let str = 'Outlined\nText';
 fill(BLACK);
 outlineText(str, 25, 25, ORANGE);
-```
-<a name="module_Text..ordinalSuffix"></a>
-
-### Text~ordinalSuffix(n) ⇒ <code>string</code>
-Takes a number and returns it as a string with the correct ordinal indicator
-suffix.
-
-**Kind**: inner method of [<code>Text</code>](#module_Text)  
-**Returns**: <code>string</code> - Number with ordinal suffix.  
-**Link**: https://www.30secondsofcode.org/js/s/to-ordinal-suffix  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| n | <code>number</code> \| <code>string</code> | Number |
-
-**Example**  
-```js
-println(ordinalSuffix(123));
-// expected output: '123rd'
 ```
 <a name="module_Text..pluralize"></a>
 
@@ -1704,28 +1702,6 @@ Alias for `WIDTH / 2`.
 Alias for `HEIGHT / 2`.
 
 **Kind**: global variable  
-<a name="CANVAS"></a>
-
-## CANVAS
-Canvas jQuery selector.
-
-**Kind**: global variable  
-**Example**  
-```js
-// Log canvas element style to browser console
-console.log($(CANVAS).attr('style)');
-```
-<a name="CANVAS_LOG"></a>
-
-## CANVAS\_LOG
-Canvas log jQuery selector.
-
-**Kind**: global variable  
-**Example**  
-```js
-// Log canvas log text to browser console
-console.log($(CANVAS_LOG).text());
-```
 <a name="clearLogs"></a>
 
 ## clearLogs()
@@ -1856,6 +1832,18 @@ const isEven = function(num) {
 };
 const isOdd = complement(isEven);
 ```
+<a name="generateID"></a>
+
+## generateID([length]) ⇒ <code>string</code>
+Generates an ID.
+
+**Kind**: global function  
+**See**: [generateUUID](#generateUUID)  
+
+| Param | Type | Default |
+| --- | --- | --- |
+| [length] | <code>number</code> | <code>8</code> | 
+
 <a name="generateUUID"></a>
 
 ## generateUUID() ⇒ <code>string</code>
@@ -1863,6 +1851,7 @@ Generates a
 [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier).
 
 **Kind**: global function  
+**See**: [generateID](#generateID)  
 <a name="getColonTime"></a>
 
 ## getColonTime() ⇒ <code>string</code>
@@ -1875,30 +1864,6 @@ Returns a string of the form `HH:MM:SS`.
 ```js
 println(getColorTime());
 // expected outcome: Time in the form of `HH:MM:SS`
-```
-<a name="isFont"></a>
-
-## isFont(obj)
-Checks if object is a Khan Academy font object.
-
-**Kind**: global function  
-**See**: [font](font)  
-
-| Param | Type |
-| --- | --- |
-| obj | <code>Object</code> | 
-
-**Example**  
-```js
-let f = createFont('Arial');
-println(isFont(f));
-// expected output: true 
-```
-**Example**  
-```js
-let f = font('monospace');
-println(isFont(f));
-// expected output: true
 ```
 <a name="inherit"></a>
 
@@ -1931,6 +1896,61 @@ inherit(Button, Element);
 let b = new Button(100, 100, 150, 50);
 b.draw();
 // expected outcome: rectangle with arguments (100, 100, 150, 50)
+```
+<a name="isEmptyFunction"></a>
+
+## isEmptyFunction(fn)
+Checks if function is empty. Does not work for
+[arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
+
+**Kind**: global function  
+**See**: [noop](#noop)  
+
+| Param | Type |
+| --- | --- |
+| fn | <code>function</code> | 
+
+**Example**  
+```js
+const fn = function () {};
+println(isEmptyFunction(fn));
+// expected output: true
+```
+**Example**  
+```js
+function fn() {};
+println(isEmptyFunction(fn));
+// expected output: true
+```
+**Example**  
+```js
+const fn = noop;
+println(isEmptyFunction(fn));
+// expected output: true
+```
+<a name="isFont"></a>
+
+## isFont(obj)
+Checks if object is a Khan Academy font object.
+
+**Kind**: global function  
+**See**: [font](font)  
+
+| Param | Type |
+| --- | --- |
+| obj | <code>Object</code> | 
+
+**Example**  
+```js
+let f = createFont('Arial');
+println(isFont(f));
+// expected output: true 
+```
+**Example**  
+```js
+let f = font('monospace');
+println(isFont(f));
+// expected output: true
 ```
 <a name="isImage"></a>
 
@@ -1993,7 +2013,7 @@ const testees = {
     'console.log': console.log
 };
 const result = mostPerformant(Object.values(testees));
-console.log(Object.keys(testees)[test] + ' performed faster.');
+console.log(Object.keys(testees)[result] + ' performed faster.');
 // possible output: 'console.log performed faster.'
 ```
 <a name="pop"></a>
@@ -2057,6 +2077,27 @@ pop();
 // This rectangle will not display the stroke or rotation
 rect(10, 10, 15, 15);
 ```
+<a name="randomInt"></a>
+
+## randomInt([min], max) ⇒ <code>number</code>
+Generates a random integer in a given range.
+
+**Kind**: global function  
+**Returns**: <code>number</code> - Generated integer  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [min] | <code>number</code> | <code>0</code> | Minimum value |
+| max | <code>number</code> |  | Maximum value |
+
+**Example**  
+```js
+printf('Random integer between 1 and 5 (inclusive): %', randomInt(1, 5));
+```
+**Example**  
+```js
+printf('Random integer between 0 and 5 (inclusive): %', randomInt(5));
+```
 <a name="showGraphics"></a>
 
 ## showGraphics(x, y, width, height, fn, [renderer])
@@ -2081,27 +2122,6 @@ showGraphics(100, 100, 100, 100, function() {
     this.rect(25, 25, 50, 50);
 });
 // expected outcome: red square embedded in black square
-```
-<a name="randomInt"></a>
-
-## randomInt([min], max) ⇒ <code>number</code>
-Generates a random integer in a given range.
-
-**Kind**: global function  
-**Returns**: <code>number</code> - Generated integer  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [min] | <code>number</code> | <code>0</code> | Minimum value |
-| max | <code>number</code> |  | Maximum value |
-
-**Example**  
-```js
-printf('Random integer between 1 and 5 (inclusive): %', randomInt(1, 5));
-```
-**Example**  
-```js
-printf('Random integer between 0 and 5 (inclusive): %', randomInt(5));
 ```
 <a name="timeTaken"></a>
 
