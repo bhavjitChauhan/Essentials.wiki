@@ -7,6 +7,8 @@
 <dd></dd>
 <dt><a href="#module_Shape">Shape</a></dt>
 <dd></dd>
+<dt><a href="#module_External">External</a></dt>
+<dd></dd>
 </dl>
 
 ## Members
@@ -1677,6 +1679,464 @@ Draws a trapezoid.
 ```js
 trapezoid(100, 100, 100, 150, 200);
 // expected outcome: trapezoid 
+```
+<a name="module_External"></a>
+
+## External
+
+* [External](#module_External)
+    * [~CANVAS](#module_External..CANVAS)
+    * [~CANVAS_LOG](#module_External..CANVAS_LOG)
+    * [~supportsTouchEvents()](#module_External..supportsTouchEvents) ⇒ <code>boolean</code>
+    * [~getSelectedText()](#module_External..getSelectedText) ⇒ <code>string</code>
+    * [~preventScroll()](#module_External..preventScroll)
+    * [~allowScroll()](#module_External..allowScroll)
+    * [~forceAllowScroll()](#module_External..forceAllowScroll)
+    * [~requestPointerLock()](#module_External..requestPointerLock)
+    * [~exitPointerLock()](#module_External..exitPointerLock)
+    * [~resizeLog(height)](#module_External..resizeLog)
+    * [~closeLog()](#module_External..closeLog)
+    * [~detectDeviceType()](#module_External..detectDeviceType) ⇒ <code>string</code>
+    * [~clearElements()](#module_External..clearElements)
+    * [~copyToClipboard(str)](#module_External..copyToClipboard)
+    * [~detectLanguage()](#module_External..detectLanguage) ⇒ <code>string</code>
+    * [~allowBannedProperties()](#module_External..allowBannedProperties)
+    * [~disableLoopProtector()](#module_External..disableLoopProtector)
+    * [~drawElement([el], [settings])](#module_External..drawElement) ⇒ <code>string</code>
+    * [~escapeHTML(str)](#module_External..escapeHTML) ⇒ <code>string</code>
+    * [~isBrowserTabFocused()](#module_External..isBrowserTabFocused) ⇒ <code>boolean</code>
+    * [~isSessionStorageEnabled()](#module_External..isSessionStorageEnabled) ⇒ <code>boolean</code>
+    * [~prefersDarkColorScheme()](#module_External..prefersDarkColorScheme) ⇒ <code>boolean</code>
+    * [~isLocalStorageEnabled()](#module_External..isLocalStorageEnabled) ⇒ <code>boolean</code>
+    * [~prefersLightColorScheme()](#module_External..prefersLightColorScheme) ⇒ <code>boolean</code>
+    * [~printMD(data)](#module_External..printMD)
+    * [~printHTML(data)](#module_External..printHTML)
+    * [~unescapeHTML(str)](#module_External..unescapeHTML) ⇒ <code>string</code>
+    * [~removeElement(id)](#module_External..removeElement)
+
+<a name="module_External..CANVAS"></a>
+
+### External~CANVAS
+Canvas jQuery selector.
+
+**Kind**: inner property of [<code>External</code>](#module_External)  
+**Example**  
+```js
+// Log canvas element style to browser console
+console.log($(CANVAS).attr('style)');
+```
+<a name="module_External..CANVAS_LOG"></a>
+
+### External~CANVAS\_LOG
+Canvas log jQuery selector.
+
+**Kind**: inner property of [<code>External</code>](#module_External)  
+**Example**  
+```js
+// Log canvas log text to browser console
+console.log($(CANVAS_LOG).text());
+```
+<a name="module_External..supportsTouchEvents"></a>
+
+### External~supportsTouchEvents() ⇒ <code>boolean</code>
+Checks if touch events are supported.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/supports-touch-events  
+**See**: [detectDeviceType](detectDeviceType)  
+<a name="module_External..getSelectedText"></a>
+
+### External~getSelectedText() ⇒ <code>string</code>
+Gets the currently selected text in the canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/get-selected-text  
+**See**: [drawElement](drawElement)  
+<a name="module_External..preventScroll"></a>
+
+### External~preventScroll()
+Prevents page from scrolling when mouse is over canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**
+
+- [allowScroll](allowScroll)
+- [forceAllowScroll](forceAllowScroll)
+
+<a name="module_External..allowScroll"></a>
+
+### External~allowScroll()
+Allows page scrolling when mouse is over canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**
+
+- [forceAllowScroll](forceAllowScroll)
+- [preventScroll](preventScroll)
+
+<a name="module_External..forceAllowScroll"></a>
+
+### External~forceAllowScroll()
+`allowScroll` only removes the event handler that prevents the page from
+being scrolled, however if the program is editted or restarted this is no
+longer possible.
+
+This function is not intended for production use.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Removes all 'wheel' event handlers attached to the canvas.  
+**See**
+
+- [allowScroll](allowScroll)
+- [preventScroll](preventScroll)
+
+<a name="module_External..requestPointerLock"></a>
+
+### External~requestPointerLock()
+Locks pointer to canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**: [exitPointerLock](exitPointerLock)  
+<a name="module_External..exitPointerLock"></a>
+
+### External~exitPointerLock()
+Releases pointer.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**: [requestPointerLock](requestPointerLock)  
+<a name="module_External..resizeLog"></a>
+
+### External~resizeLog(height)
+Resizes the canvas log.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+
+| Param | Type |
+| --- | --- |
+| height | <code>number</code> | 
+
+<a name="module_External..closeLog"></a>
+
+### External~closeLog()
+Closes the canvas log
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+<a name="module_External..detectDeviceType"></a>
+
+### External~detectDeviceType() ⇒ <code>string</code>
+Detects whether the page is being viewed on a mobile device or a desktop.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Returns**: <code>string</code> - 'Mobile' or 'Desktop'  
+**Link**: https://www.30secondsofcode.org/js/s/detect-device-type  
+**Example**  
+```js
+println(detectDeviceType());
+// expected outcome: 'Mobile' or 'Desktop'
+```
+<a name="module_External..clearElements"></a>
+
+### External~clearElements()
+Deletes all HTML elements from the canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**
+
+- [deleteElement](deleteElement)
+- [drawElement](drawElement)
+
+<a name="module_External..copyToClipboard"></a>
+
+### External~copyToClipboard(str)
+Copies a string to the clipboard.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/copy-to-clipboard  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| str | <code>string</code> | String to be copied |
+
+**Example**  
+```js
+copyToClipboard('Hello World');
+// expected outcome: 'Hello World' copied to clipboard
+```
+<a name="module_External..detectLanguage"></a>
+
+### External~detectLanguage() ⇒ <code>string</code>
+Detects the preferred language of the current user.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Returns**: <code>string</code> - Preferred language as a [language tag](https://en.wikipedia.org/wiki/IETF_language_tag)  
+**Link**: https://www.30secondsofcode.org/js/s/detect-language  
+**Example**  
+```js
+println(detectLanguage());
+// expected outcome: Language tag
+```
+<a name="module_External..allowBannedProperties"></a>
+
+### External~allowBannedProperties()
+This function is not intended for production use. The program will be
+restarted for changes to take effect.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Disables BabyHint's banned properties.  
+**Example**  
+```js
+document;
+// expected error: 'document is a reserved word.'
+
+// 1. Comment out the banned properties
+// document;
+allowBannedProperties();
+
+// 2. Uncomment the banned properties
+document;
+// no expected error
+```
+<a name="module_External..disableLoopProtector"></a>
+
+### External~disableLoopProtector()
+The program will be restarted for changes to take effect.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Disables Khan Academy's loop protector.  
+<a name="module_External..drawElement"></a>
+
+### External~drawElement([el], [settings]) ⇒ <code>string</code>
+If no jQuery object is provided an empty `<div>` element is created that
+contains HTML provided in the `data` parameter.
+
+By default, elements are interactive, meaning they block canvas interaction
+directly under them. Set the `interactive` settings to `false` to allow for
+click-through canvas interaction instead.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Creates an HTML element and "draws" it on top of the canvas.  
+**Returns**: <code>string</code> - id  
+**See**
+
+- [removeElement](removeElement)
+- [clearElements](clearElements)
+
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [el] | <code>jQuery</code> |  | jQuery object |
+| [settings] | <code>Object</code> |  |  |
+| [settings.data] | <code>string</code> |  | HTML |
+| [settings.id] | <code>string</code> |  | HTML id |
+| [settings.x] | <code>number</code> | <code>0</code> | x-coordinate of the element |
+| [settings.y] | <code>number</code> | <code>0</code> | y-coordinate of the element |
+| [settings.width] | <code>number</code> | <code>&#x27;max-content&#x27;</code> | width of element |
+| [settings.height] | <code>number</code> | <code>&#x27;max-content&#x27;</code> | height of element |
+| [settings.interactive] | <code>boolean</code> | <code>true</code> |  |
+| [settings.css] | <code>Object</code> |  |  |
+
+**Example**  
+```js
+const el = $('<p>', {
+    text: 'Hello World'
+});
+drawElement(el);
+// expected outcome: 'Hello World' element drawn at the top-left corner
+```
+**Example**  
+```js
+const el = $('<p>', {
+    text: 'Hello World'
+});
+drawElement(el, {
+    x: 100,
+    y: 100
+});
+// expected outcome: 'Hello World' element drawn at (100, 100)
+```
+**Example**  
+```js
+drawElement({
+    data: '<p>Hello World</p>',
+    x: 100,
+    y: 100
+});
+// expected outcome: 'Hello World' element drawn at (100, 100)
+```
+**Example**  
+```js
+const el = $('<p>', {
+    text: 'Hello World',
+    css: { color: 'red' }
+});
+drawElement(el);
+// expected outcome: 'Hello World' element drawn at the top-left corner in red
+```
+**Example**  
+```js
+drawElement({
+    data: '<p>Hello World</p>',
+    css: { color: 'red' }
+});
+// expected outcome: 'Hello World' element drawn at the top-left corner in red
+```
+<a name="module_External..escapeHTML"></a>
+
+### External~escapeHTML(str) ⇒ <code>string</code>
+Escapes a string for use in HTML.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Returns**: <code>string</code> - escaped HTML  
+**Link**: https://www.30secondsofcode.org/js/s/escape-html  
+
+| Param | Type |
+| --- | --- |
+| str | <code>string</code> | 
+
+**Example**  
+```js
+const str = '<a href="#">Hello world</a>';
+println(escapeHTML(str));
+// expected output: '&lt;a href=&quot;#&quot;&gt;Hello world&lt;/a&gt;'
+```
+<a name="module_External..isBrowserTabFocused"></a>
+
+### External~isBrowserTabFocused() ⇒ <code>boolean</code>
+Checks if the browser tab of the page is focused.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/is-browser-tab-focused  
+<a name="module_External..isSessionStorageEnabled"></a>
+
+### External~isSessionStorageEnabled() ⇒ <code>boolean</code>
+Checks if [Session Storage]{https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage} is enabled.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/is-session-storage-enabled  
+<a name="module_External..prefersDarkColorScheme"></a>
+
+### External~prefersDarkColorScheme() ⇒ <code>boolean</code>
+Checks if the user color scheme preference is dark.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/prefers-dark-color-scheme  
+**See**: [prefersLightColorScheme](prefersLightColorScheme)  
+<a name="module_External..isLocalStorageEnabled"></a>
+
+### External~isLocalStorageEnabled() ⇒ <code>boolean</code>
+Checks if [Local Storage]{https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage} is enabled.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/is-local-storage-enabled  
+<a name="module_External..prefersLightColorScheme"></a>
+
+### External~prefersLightColorScheme() ⇒ <code>boolean</code>
+Complementory function of `prefersDarkColorScheme`.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Link**: https://www.30secondsofcode.org/js/s/prefers-light-color-scheme  
+**See**: [prefersDarkColorScheme](prefersDarkColorScheme)  
+<a name="module_External..printMD"></a>
+
+### External~printMD(data)
+Markdown features are limited to bold, italics and hyperlinks. Links must be
+opened while holding the CTRL key.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Prints markdown to canvas log.  
+**See**: [printHTML](printHTML)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>string</code> | Text to be printed to canvas log |
+
+**Example**  
+```js
+printMD('*bold*');
+// expected outcome: bold text
+```
+**Example**  
+```js
+printMD('_italic_');
+// expected oucome: italic test
+```
+**Example**  
+```js
+printMD('[link](https://khanacademy.org)');
+// expected oucome: hyperlink to Khan Academy
+```
+<a name="module_External..printHTML"></a>
+
+### External~printHTML(data)
+Links must be opened while holding the CTRL key.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Summary**: Prints HTML to canvas log.  
+**See**: [printMD](printMD)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>string</code> | Text to be printed to canvas log |
+
+**Example**  
+```js
+printHTML('<marquee>Hello World!</marquee>');
+```
+<a name="module_External..unescapeHTML"></a>
+
+### External~unescapeHTML(str) ⇒ <code>string</code>
+Unescapes an escaped HTML string.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**Returns**: <code>string</code> - unescaped HTML  
+**Link**: https://www.30secondsofcode.org/js/s/unescape-html  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| str | <code>string</code> | escaped HTML |
+
+**Example**  
+```js
+const str = '&lt;a href=&quot;#&quot;&gt;Hello world&lt;/a&gt;';
+println(unescapeHTML(str));
+// expected output: '<a href="#">Hello world</a>'
+```
+<a name="module_External..removeElement"></a>
+
+### External~removeElement(id)
+Remove element from canvas.
+
+**Kind**: inner method of [<code>External</code>](#module_External)  
+**See**
+
+- [clearElements](clearElements)
+- [drawElement](drawElement)
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>string</code> | HTML id attribute |
+
+**Example**  
+```js
+drawElement({
+    data: '<h1>Hello World</h1>',
+    id: 'hello-world',
+    x: 100,
+    y: 100
+});
+removeElement('hello-world');
+// expected outcome: removed element
+```
+**Example**  
+```js
+const el = drawElement({
+    data: '<h1>Hello World</h1>',
+    x: 100,
+    y: 100
+});
+removeElement(el);
+// expected outcome: removed element
 ```
 <a name="WIDTH"></a>
 
