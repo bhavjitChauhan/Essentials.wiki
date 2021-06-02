@@ -1,4 +1,3 @@
-
 - [ES6+ Features](#es6-features)
   - [Variable Declarations](#variable-declarations)
   - [Console Object](#console-object)
@@ -15,6 +14,9 @@
 By default, Khan Academy uses JSHint to disallow some functionality in the Khan
 Academy Processing Environment (KAPE). By using the `ignore` [JSHint directive](https://jshint.com/docs/)
 some features from newer ECMAScript revisions become available.
+```js
+// jshint ignore: start
+```
 
 ## ES6+ Features
 
