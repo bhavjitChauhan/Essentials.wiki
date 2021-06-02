@@ -1,3 +1,4 @@
+
 - [ES6+ Features](#es6-features)
   - [Variable Declarations](#variable-declarations)
   - [Console Object](#console-object)
@@ -99,7 +100,7 @@ Khan Academy still has restrictions on new features. The following is an incompl
  - [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
  - [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
  - [Destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
- - [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (see [`printf()`](https://bhavjitchauhan.github.io/Essentials/global.html#printf))
+ - [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (see [`format`](https://bhavjitchauhan.github.io/Essentials/module-Text.html#~format) and [`printf()`](https://bhavjitchauhan.github.io/Essentials/global.html#printf))
 
 ## Libraries
 The following libraries are dependencies for the Khan Academy website, there
